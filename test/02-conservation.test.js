@@ -16,6 +16,8 @@ const SCENARIO_FILES = [
   'impermeable-boundary-no-bounce.json',
   'radius-zero-edge-cells.json',
   'editable/reversible-wind-field.editable.json',
+  'tide-channel-dormancy.json',
+  'wind-reversal-around-seeding.json',
 ];
 
 test('所有内置场景的脚本运行：每轮守恒恒等式成立且统计格可由事件流独立重算', async () => {

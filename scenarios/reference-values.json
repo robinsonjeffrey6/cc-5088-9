@@ -9096,6 +9096,2874 @@
           ]
         }
       }
+    },
+    "tide-channel-dormancy": {
+      "inputFile": "tide-channel-dormancy.json",
+      "individual": {
+        "scenarioId": "tide-channel-dormancy",
+        "seed": 880011,
+        "rounds": [
+          {
+            "round": 1,
+            "seasonIndex": 0,
+            "seasonName": "第1潮·春汛",
+            "input": {
+              "method": "individual",
+              "angleDeg": 0,
+              "radius": 1.2,
+              "channels": {
+                "CH1": true
+              },
+              "edgeCellsOpen": false,
+              "productionOverride": null
+            },
+            "producedDelta": 120,
+            "deliveredTransit": 0,
+            "frozenTransit": 0,
+            "germinationCount": 0,
+            "germinations": [],
+            "ledger": {
+              "ok": true,
+              "produced": 120,
+              "settled": 38,
+              "emerged": 0,
+              "dormant": 38,
+              "lost": 14,
+              "inTransit": 68,
+              "residual": 0,
+              "settledResidual": 0,
+              "byReason": {
+                "divider-blocked": 10,
+                "out-of-bounds": 4
+              }
+            },
+            "sideTotals": {
+              "A": {
+                "side": "A",
+                "produced": 120,
+                "settled": 38,
+                "emerged": 0,
+                "dormant": 38,
+                "lost": 14,
+                "inTransit": 68
+              },
+              "B": {
+                "side": "B",
+                "produced": 0,
+                "settled": 0,
+                "emerged": 0,
+                "dormant": 0,
+                "lost": 0,
+                "inTransit": 0
+              }
+            },
+            "roundGrid": {
+              "1,1": 19,
+              "0,2": 3,
+              "0,1": 3,
+              "0,0": 2,
+              "1,0": 5,
+              "1,2": 6
+            },
+            "statsGrid": {
+              "0,0": {
+                "landed": 2,
+                "emerged": 0,
+                "dormant": 2
+              },
+              "1,0": {
+                "landed": 5,
+                "emerged": 0,
+                "dormant": 5
+              },
+              "2,0": {
+                "landed": 0,
+                "emerged": 0,
+                "dormant": 0
+              },
+              "3,0": {
+                "landed": 0,
+                "emerged": 0,
+                "dormant": 0
+              },
+              "4,0": {
+                "landed": 0,
+                "emerged": 0,
+                "dormant": 0
+              },
+              "0,1": {
+                "landed": 3,
+                "emerged": 0,
+                "dormant": 3
+              },
+              "1,1": {
+                "landed": 19,
+                "emerged": 0,
+                "dormant": 19
+              },
+              "2,1": {
+                "landed": 0,
+                "emerged": 0,
+                "dormant": 0
+              },
+              "3,1": {
+                "landed": 0,
+                "emerged": 0,
+                "dormant": 0
+              },
+              "4,1": {
+                "landed": 0,
+                "emerged": 0,
+                "dormant": 0
+              },
+              "0,2": {
+                "landed": 3,
+                "emerged": 0,
+                "dormant": 3
+              },
+              "1,2": {
+                "landed": 6,
+                "emerged": 0,
+                "dormant": 6
+              },
+              "2,2": {
+                "landed": 0,
+                "emerged": 0,
+                "dormant": 0
+              },
+              "3,2": {
+                "landed": 0,
+                "emerged": 0,
+                "dormant": 0
+              },
+              "4,2": {
+                "landed": 0,
+                "emerged": 0,
+                "dormant": 0
+              }
+            }
+          },
+          {
+            "round": 2,
+            "seasonIndex": 1,
+            "seasonName": "第2潮·伏旱",
+            "input": {
+              "method": "individual",
+              "angleDeg": 0,
+              "radius": 1.2,
+              "channels": {
+                "CH1": false
+              },
+              "edgeCellsOpen": false,
+              "productionOverride": null
+            },
+            "producedDelta": 120,
+            "deliveredTransit": 0,
+            "frozenTransit": 68,
+            "germinationCount": 0,
+            "germinations": [],
+            "ledger": {
+              "ok": true,
+              "produced": 240,
+              "settled": 75,
+              "emerged": 0,
+              "dormant": 75,
+              "lost": 97,
+              "inTransit": 68,
+              "residual": 0,
+              "settledResidual": 0,
+              "byReason": {
+                "divider-blocked": 88,
+                "out-of-bounds": 9
+              }
+            },
+            "sideTotals": {
+              "A": {
+                "side": "A",
+                "produced": 240,
+                "settled": 75,
+                "emerged": 0,
+                "dormant": 75,
+                "lost": 97,
+                "inTransit": 68
+              },
+              "B": {
+                "side": "B",
+                "produced": 0,
+                "settled": 0,
+                "emerged": 0,
+                "dormant": 0,
+                "lost": 0,
+                "inTransit": 0
+              }
+            },
+            "roundGrid": {
+              "1,1": 14,
+              "0,1": 12,
+              "0,0": 2,
+              "1,0": 4,
+              "1,2": 4,
+              "0,2": 1
+            },
+            "statsGrid": {
+              "0,0": {
+                "landed": 4,
+                "emerged": 0,
+                "dormant": 4
+              },
+              "1,0": {
+                "landed": 9,
+                "emerged": 0,
+                "dormant": 9
+              },
+              "2,0": {
+                "landed": 0,
+                "emerged": 0,
+                "dormant": 0
+              },
+              "3,0": {
+                "landed": 0,
+                "emerged": 0,
+                "dormant": 0
+              },
+              "4,0": {
+                "landed": 0,
+                "emerged": 0,
+                "dormant": 0
+              },
+              "0,1": {
+                "landed": 15,
+                "emerged": 0,
+                "dormant": 15
+              },
+              "1,1": {
+                "landed": 33,
+                "emerged": 0,
+                "dormant": 33
+              },
+              "2,1": {
+                "landed": 0,
+                "emerged": 0,
+                "dormant": 0
+              },
+              "3,1": {
+                "landed": 0,
+                "emerged": 0,
+                "dormant": 0
+              },
+              "4,1": {
+                "landed": 0,
+                "emerged": 0,
+                "dormant": 0
+              },
+              "0,2": {
+                "landed": 4,
+                "emerged": 0,
+                "dormant": 4
+              },
+              "1,2": {
+                "landed": 10,
+                "emerged": 0,
+                "dormant": 10
+              },
+              "2,2": {
+                "landed": 0,
+                "emerged": 0,
+                "dormant": 0
+              },
+              "3,2": {
+                "landed": 0,
+                "emerged": 0,
+                "dormant": 0
+              },
+              "4,2": {
+                "landed": 0,
+                "emerged": 0,
+                "dormant": 0
+              }
+            }
+          },
+          {
+            "round": 3,
+            "seasonIndex": 2,
+            "seasonName": "第3潮·秋雨",
+            "input": {
+              "method": "individual",
+              "angleDeg": 0,
+              "radius": 1.2,
+              "channels": {
+                "CH1": true
+              },
+              "edgeCellsOpen": false,
+              "productionOverride": null
+            },
+            "producedDelta": 120,
+            "deliveredTransit": 68,
+            "frozenTransit": 0,
+            "germinationCount": 75,
+            "germinations": [
+              {
+                "cellId": "1,1",
+                "side": "A",
+                "count": 19
+              },
+              {
+                "cellId": "0,2",
+                "side": "A",
+                "count": 3
+              },
+              {
+                "cellId": "0,1",
+                "side": "A",
+                "count": 3
+              },
+              {
+                "cellId": "0,0",
+                "side": "A",
+                "count": 2
+              },
+              {
+                "cellId": "1,0",
+                "side": "A",
+                "count": 5
+              },
+              {
+                "cellId": "1,2",
+                "side": "A",
+                "count": 6
+              },
+              {
+                "cellId": "1,1",
+                "side": "A",
+                "count": 14
+              },
+              {
+                "cellId": "0,1",
+                "side": "A",
+                "count": 12
+              },
+              {
+                "cellId": "0,0",
+                "side": "A",
+                "count": 2
+              },
+              {
+                "cellId": "1,0",
+                "side": "A",
+                "count": 4
+              },
+              {
+                "cellId": "1,2",
+                "side": "A",
+                "count": 4
+              },
+              {
+                "cellId": "0,2",
+                "side": "A",
+                "count": 1
+              }
+            ],
+            "ledger": {
+              "ok": true,
+              "produced": 360,
+              "settled": 169,
+              "emerged": 75,
+              "dormant": 94,
+              "lost": 115,
+              "inTransit": 76,
+              "residual": 0,
+              "settledResidual": 0,
+              "byReason": {
+                "divider-blocked": 100,
+                "out-of-bounds": 15
+              }
+            },
+            "sideTotals": {
+              "A": {
+                "side": "A",
+                "produced": 360,
+                "settled": 104,
+                "emerged": 75,
+                "dormant": 29,
+                "lost": 115,
+                "inTransit": 76
+              },
+              "B": {
+                "side": "B",
+                "produced": 0,
+                "settled": 65,
+                "emerged": 0,
+                "dormant": 65,
+                "lost": 0,
+                "inTransit": 0
+              }
+            },
+            "roundGrid": {
+              "2,1": 22,
+              "3,2": 5,
+              "3,1": 12,
+              "4,2": 3,
+              "4,1": 5,
+              "2,0": 11,
+              "3,0": 5,
+              "4,0": 2,
+              "1,0": 4,
+              "0,1": 7,
+              "1,2": 5,
+              "1,1": 10,
+              "0,2": 3
+            },
+            "statsGrid": {
+              "0,0": {
+                "landed": 4,
+                "emerged": 4,
+                "dormant": 0
+              },
+              "1,0": {
+                "landed": 13,
+                "emerged": 9,
+                "dormant": 4
+              },
+              "2,0": {
+                "landed": 11,
+                "emerged": 0,
+                "dormant": 11
+              },
+              "3,0": {
+                "landed": 5,
+                "emerged": 0,
+                "dormant": 5
+              },
+              "4,0": {
+                "landed": 2,
+                "emerged": 0,
+                "dormant": 2
+              },
+              "0,1": {
+                "landed": 22,
+                "emerged": 15,
+                "dormant": 7
+              },
+              "1,1": {
+                "landed": 43,
+                "emerged": 33,
+                "dormant": 10
+              },
+              "2,1": {
+                "landed": 22,
+                "emerged": 0,
+                "dormant": 22
+              },
+              "3,1": {
+                "landed": 12,
+                "emerged": 0,
+                "dormant": 12
+              },
+              "4,1": {
+                "landed": 5,
+                "emerged": 0,
+                "dormant": 5
+              },
+              "0,2": {
+                "landed": 7,
+                "emerged": 4,
+                "dormant": 3
+              },
+              "1,2": {
+                "landed": 15,
+                "emerged": 10,
+                "dormant": 5
+              },
+              "2,2": {
+                "landed": 0,
+                "emerged": 0,
+                "dormant": 0
+              },
+              "3,2": {
+                "landed": 5,
+                "emerged": 0,
+                "dormant": 5
+              },
+              "4,2": {
+                "landed": 3,
+                "emerged": 0,
+                "dormant": 3
+              }
+            }
+          },
+          {
+            "round": 4,
+            "seasonIndex": 3,
+            "seasonName": "第4潮·秋末",
+            "input": {
+              "method": "individual",
+              "angleDeg": 0,
+              "radius": 1.2,
+              "channels": {
+                "CH1": false
+              },
+              "edgeCellsOpen": false,
+              "productionOverride": null
+            },
+            "producedDelta": 120,
+            "deliveredTransit": 0,
+            "frozenTransit": 76,
+            "germinationCount": 0,
+            "germinations": [],
+            "ledger": {
+              "ok": true,
+              "produced": 480,
+              "settled": 209,
+              "emerged": 75,
+              "dormant": 134,
+              "lost": 195,
+              "inTransit": 76,
+              "residual": 0,
+              "settledResidual": 0,
+              "byReason": {
+                "divider-blocked": 175,
+                "out-of-bounds": 20
+              }
+            },
+            "sideTotals": {
+              "A": {
+                "side": "A",
+                "produced": 480,
+                "settled": 144,
+                "emerged": 75,
+                "dormant": 69,
+                "lost": 195,
+                "inTransit": 76
+              },
+              "B": {
+                "side": "B",
+                "produced": 0,
+                "settled": 65,
+                "emerged": 0,
+                "dormant": 65,
+                "lost": 0,
+                "inTransit": 0
+              }
+            },
+            "roundGrid": {
+              "0,2": 3,
+              "1,0": 6,
+              "1,1": 20,
+              "1,2": 5,
+              "0,1": 6
+            },
+            "statsGrid": {
+              "0,0": {
+                "landed": 4,
+                "emerged": 4,
+                "dormant": 0
+              },
+              "1,0": {
+                "landed": 19,
+                "emerged": 9,
+                "dormant": 10
+              },
+              "2,0": {
+                "landed": 11,
+                "emerged": 0,
+                "dormant": 11
+              },
+              "3,0": {
+                "landed": 5,
+                "emerged": 0,
+                "dormant": 5
+              },
+              "4,0": {
+                "landed": 2,
+                "emerged": 0,
+                "dormant": 2
+              },
+              "0,1": {
+                "landed": 28,
+                "emerged": 15,
+                "dormant": 13
+              },
+              "1,1": {
+                "landed": 63,
+                "emerged": 33,
+                "dormant": 30
+              },
+              "2,1": {
+                "landed": 22,
+                "emerged": 0,
+                "dormant": 22
+              },
+              "3,1": {
+                "landed": 12,
+                "emerged": 0,
+                "dormant": 12
+              },
+              "4,1": {
+                "landed": 5,
+                "emerged": 0,
+                "dormant": 5
+              },
+              "0,2": {
+                "landed": 10,
+                "emerged": 4,
+                "dormant": 6
+              },
+              "1,2": {
+                "landed": 20,
+                "emerged": 10,
+                "dormant": 10
+              },
+              "2,2": {
+                "landed": 0,
+                "emerged": 0,
+                "dormant": 0
+              },
+              "3,2": {
+                "landed": 5,
+                "emerged": 0,
+                "dormant": 5
+              },
+              "4,2": {
+                "landed": 3,
+                "emerged": 0,
+                "dormant": 3
+              }
+            }
+          },
+          {
+            "round": 5,
+            "seasonIndex": 4,
+            "seasonName": "第5潮·寒冬",
+            "input": {
+              "method": "individual",
+              "angleDeg": 0,
+              "radius": 1.2,
+              "channels": {
+                "CH1": true
+              },
+              "edgeCellsOpen": false,
+              "productionOverride": null
+            },
+            "producedDelta": 120,
+            "deliveredTransit": 76,
+            "frozenTransit": 0,
+            "germinationCount": 0,
+            "germinations": [],
+            "ledger": {
+              "ok": true,
+              "produced": 600,
+              "settled": 306,
+              "emerged": 75,
+              "dormant": 231,
+              "lost": 217,
+              "inTransit": 77,
+              "residual": 0,
+              "settledResidual": 0,
+              "byReason": {
+                "divider-blocked": 182,
+                "out-of-bounds": 35
+              }
+            },
+            "sideTotals": {
+              "A": {
+                "side": "A",
+                "produced": 600,
+                "settled": 175,
+                "emerged": 75,
+                "dormant": 100,
+                "lost": 217,
+                "inTransit": 77
+              },
+              "B": {
+                "side": "B",
+                "produced": 0,
+                "settled": 131,
+                "emerged": 0,
+                "dormant": 131,
+                "lost": 0,
+                "inTransit": 0
+              }
+            },
+            "roundGrid": {
+              "3,1": 20,
+              "3,2": 10,
+              "4,0": 3,
+              "3,0": 5,
+              "4,1": 10,
+              "4,2": 1,
+              "2,0": 7,
+              "2,1": 10,
+              "1,2": 6,
+              "1,0": 7,
+              "1,1": 8,
+              "0,1": 6,
+              "0,0": 4
+            },
+            "statsGrid": {
+              "0,0": {
+                "landed": 8,
+                "emerged": 4,
+                "dormant": 4
+              },
+              "1,0": {
+                "landed": 26,
+                "emerged": 9,
+                "dormant": 17
+              },
+              "2,0": {
+                "landed": 18,
+                "emerged": 0,
+                "dormant": 18
+              },
+              "3,0": {
+                "landed": 10,
+                "emerged": 0,
+                "dormant": 10
+              },
+              "4,0": {
+                "landed": 5,
+                "emerged": 0,
+                "dormant": 5
+              },
+              "0,1": {
+                "landed": 34,
+                "emerged": 15,
+                "dormant": 19
+              },
+              "1,1": {
+                "landed": 71,
+                "emerged": 33,
+                "dormant": 38
+              },
+              "2,1": {
+                "landed": 32,
+                "emerged": 0,
+                "dormant": 32
+              },
+              "3,1": {
+                "landed": 32,
+                "emerged": 0,
+                "dormant": 32
+              },
+              "4,1": {
+                "landed": 15,
+                "emerged": 0,
+                "dormant": 15
+              },
+              "0,2": {
+                "landed": 10,
+                "emerged": 4,
+                "dormant": 6
+              },
+              "1,2": {
+                "landed": 26,
+                "emerged": 10,
+                "dormant": 16
+              },
+              "2,2": {
+                "landed": 0,
+                "emerged": 0,
+                "dormant": 0
+              },
+              "3,2": {
+                "landed": 15,
+                "emerged": 0,
+                "dormant": 15
+              },
+              "4,2": {
+                "landed": 4,
+                "emerged": 0,
+                "dormant": 4
+              }
+            }
+          },
+          {
+            "round": 6,
+            "seasonIndex": 5,
+            "seasonName": "第6潮·开春",
+            "input": {
+              "method": "individual",
+              "angleDeg": 0,
+              "radius": 1.2,
+              "channels": {
+                "CH1": false
+              },
+              "edgeCellsOpen": false,
+              "productionOverride": null
+            },
+            "producedDelta": 120,
+            "deliveredTransit": 0,
+            "frozenTransit": 77,
+            "germinationCount": 231,
+            "germinations": [
+              {
+                "cellId": "2,1",
+                "side": "B",
+                "count": 22
+              },
+              {
+                "cellId": "3,2",
+                "side": "B",
+                "count": 5
+              },
+              {
+                "cellId": "3,1",
+                "side": "B",
+                "count": 12
+              },
+              {
+                "cellId": "4,2",
+                "side": "B",
+                "count": 3
+              },
+              {
+                "cellId": "4,1",
+                "side": "B",
+                "count": 5
+              },
+              {
+                "cellId": "2,0",
+                "side": "B",
+                "count": 11
+              },
+              {
+                "cellId": "3,0",
+                "side": "B",
+                "count": 5
+              },
+              {
+                "cellId": "4,0",
+                "side": "B",
+                "count": 2
+              },
+              {
+                "cellId": "1,0",
+                "side": "A",
+                "count": 4
+              },
+              {
+                "cellId": "0,1",
+                "side": "A",
+                "count": 7
+              },
+              {
+                "cellId": "1,2",
+                "side": "A",
+                "count": 5
+              },
+              {
+                "cellId": "1,1",
+                "side": "A",
+                "count": 10
+              },
+              {
+                "cellId": "0,2",
+                "side": "A",
+                "count": 3
+              },
+              {
+                "cellId": "0,2",
+                "side": "A",
+                "count": 3
+              },
+              {
+                "cellId": "1,0",
+                "side": "A",
+                "count": 6
+              },
+              {
+                "cellId": "1,1",
+                "side": "A",
+                "count": 20
+              },
+              {
+                "cellId": "1,2",
+                "side": "A",
+                "count": 5
+              },
+              {
+                "cellId": "0,1",
+                "side": "A",
+                "count": 6
+              },
+              {
+                "cellId": "3,1",
+                "side": "B",
+                "count": 20
+              },
+              {
+                "cellId": "3,2",
+                "side": "B",
+                "count": 10
+              },
+              {
+                "cellId": "4,0",
+                "side": "B",
+                "count": 3
+              },
+              {
+                "cellId": "3,0",
+                "side": "B",
+                "count": 5
+              },
+              {
+                "cellId": "4,1",
+                "side": "B",
+                "count": 10
+              },
+              {
+                "cellId": "4,2",
+                "side": "B",
+                "count": 1
+              },
+              {
+                "cellId": "2,0",
+                "side": "B",
+                "count": 7
+              },
+              {
+                "cellId": "2,1",
+                "side": "B",
+                "count": 10
+              },
+              {
+                "cellId": "1,2",
+                "side": "A",
+                "count": 6
+              },
+              {
+                "cellId": "1,0",
+                "side": "A",
+                "count": 7
+              },
+              {
+                "cellId": "1,1",
+                "side": "A",
+                "count": 8
+              },
+              {
+                "cellId": "0,1",
+                "side": "A",
+                "count": 6
+              },
+              {
+                "cellId": "0,0",
+                "side": "A",
+                "count": 4
+              }
+            ],
+            "ledger": {
+              "ok": true,
+              "produced": 720,
+              "settled": 344,
+              "emerged": 306,
+              "dormant": 38,
+              "lost": 299,
+              "inTransit": 77,
+              "residual": 0,
+              "settledResidual": 0,
+              "byReason": {
+                "divider-blocked": 262,
+                "out-of-bounds": 37
+              }
+            },
+            "sideTotals": {
+              "A": {
+                "side": "A",
+                "produced": 720,
+                "settled": 213,
+                "emerged": 175,
+                "dormant": 38,
+                "lost": 299,
+                "inTransit": 77
+              },
+              "B": {
+                "side": "B",
+                "produced": 0,
+                "settled": 131,
+                "emerged": 131,
+                "dormant": 0,
+                "lost": 0,
+                "inTransit": 0
+              }
+            },
+            "roundGrid": {
+              "1,0": 11,
+              "1,1": 9,
+              "0,1": 8,
+              "1,2": 6,
+              "0,2": 3,
+              "0,0": 1
+            },
+            "statsGrid": {
+              "0,0": {
+                "landed": 9,
+                "emerged": 8,
+                "dormant": 1
+              },
+              "1,0": {
+                "landed": 37,
+                "emerged": 26,
+                "dormant": 11
+              },
+              "2,0": {
+                "landed": 18,
+                "emerged": 18,
+                "dormant": 0
+              },
+              "3,0": {
+                "landed": 10,
+                "emerged": 10,
+                "dormant": 0
+              },
+              "4,0": {
+                "landed": 5,
+                "emerged": 5,
+                "dormant": 0
+              },
+              "0,1": {
+                "landed": 42,
+                "emerged": 34,
+                "dormant": 8
+              },
+              "1,1": {
+                "landed": 80,
+                "emerged": 71,
+                "dormant": 9
+              },
+              "2,1": {
+                "landed": 32,
+                "emerged": 32,
+                "dormant": 0
+              },
+              "3,1": {
+                "landed": 32,
+                "emerged": 32,
+                "dormant": 0
+              },
+              "4,1": {
+                "landed": 15,
+                "emerged": 15,
+                "dormant": 0
+              },
+              "0,2": {
+                "landed": 13,
+                "emerged": 10,
+                "dormant": 3
+              },
+              "1,2": {
+                "landed": 32,
+                "emerged": 26,
+                "dormant": 6
+              },
+              "2,2": {
+                "landed": 0,
+                "emerged": 0,
+                "dormant": 0
+              },
+              "3,2": {
+                "landed": 15,
+                "emerged": 15,
+                "dormant": 0
+              },
+              "4,2": {
+                "landed": 4,
+                "emerged": 4,
+                "dormant": 0
+              }
+            }
+          }
+        ],
+        "final": {
+          "totals": {
+            "produced": 720,
+            "settled": 344,
+            "emerged": 306,
+            "lost": 299
+          },
+          "lostByReason": {
+            "divider-blocked": 262,
+            "out-of-bounds": 37
+          },
+          "ledger": {
+            "ok": true,
+            "produced": 720,
+            "settled": 344,
+            "emerged": 306,
+            "dormant": 38,
+            "lost": 299,
+            "inTransit": 77,
+            "residual": 0,
+            "settledResidual": 0,
+            "byReason": {
+              "divider-blocked": 262,
+              "out-of-bounds": 37
+            }
+          },
+          "cellLedger": {
+            "1,1": {
+              "landed": 80,
+              "emerged": 71
+            },
+            "0,2": {
+              "landed": 13,
+              "emerged": 10
+            },
+            "0,1": {
+              "landed": 42,
+              "emerged": 34
+            },
+            "0,0": {
+              "landed": 9,
+              "emerged": 8
+            },
+            "1,0": {
+              "landed": 37,
+              "emerged": 26
+            },
+            "1,2": {
+              "landed": 32,
+              "emerged": 26
+            },
+            "2,1": {
+              "landed": 32,
+              "emerged": 32
+            },
+            "3,2": {
+              "landed": 15,
+              "emerged": 15
+            },
+            "3,1": {
+              "landed": 32,
+              "emerged": 32
+            },
+            "4,2": {
+              "landed": 4,
+              "emerged": 4
+            },
+            "4,1": {
+              "landed": 15,
+              "emerged": 15
+            },
+            "2,0": {
+              "landed": 18,
+              "emerged": 18
+            },
+            "3,0": {
+              "landed": 10,
+              "emerged": 10
+            },
+            "4,0": {
+              "landed": 5,
+              "emerged": 5
+            }
+          },
+          "cohorts": [
+            {
+              "cellId": "1,0",
+              "side": "A",
+              "count": 11,
+              "age": 0,
+              "minAge": 1,
+              "bornRound": 6,
+              "bornSeason": 5
+            },
+            {
+              "cellId": "1,1",
+              "side": "A",
+              "count": 9,
+              "age": 0,
+              "minAge": 1,
+              "bornRound": 6,
+              "bornSeason": 5
+            },
+            {
+              "cellId": "0,1",
+              "side": "A",
+              "count": 8,
+              "age": 0,
+              "minAge": 1,
+              "bornRound": 6,
+              "bornSeason": 5
+            },
+            {
+              "cellId": "1,2",
+              "side": "A",
+              "count": 6,
+              "age": 0,
+              "minAge": 1,
+              "bornRound": 6,
+              "bornSeason": 5
+            },
+            {
+              "cellId": "0,2",
+              "side": "A",
+              "count": 3,
+              "age": 0,
+              "minAge": 1,
+              "bornRound": 6,
+              "bornSeason": 5
+            },
+            {
+              "cellId": "0,0",
+              "side": "A",
+              "count": 1,
+              "age": 0,
+              "minAge": 1,
+              "bornRound": 6,
+              "bornSeason": 5
+            }
+          ],
+          "transit": [
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 2,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 3,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 2,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 4,
+                "y": 2
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 2,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 2,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 2,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 2,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 3,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 3,
+                "y": 2
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 5,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 2,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 5,
+                "y": 2
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 3,
+                "y": 2
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 4,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 4,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 3,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 3,
+                "y": 0
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 3,
+                "y": 2
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 2,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 2,
+                "y": 0
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 2,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 5,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 3,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 2,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 2,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 2,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 3,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 3,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 3,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 4,
+                "y": 2
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 3,
+                "y": 2
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 3,
+                "y": 0
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 3,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 3,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 3,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 3,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 3,
+                "y": 2
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 4,
+                "y": 2
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 2,
+                "y": 0
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 2,
+                "y": 0
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 2,
+                "y": 0
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 2,
+                "y": 0
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 3,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 5,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 2,
+                "y": 0
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 2,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 2,
+                "y": 0
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 2,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 5,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 2,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 2,
+                "y": 0
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 4,
+                "y": 3
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 2,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 2,
+                "y": 0
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 2,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 5,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 3,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 4,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 3,
+                "y": 2
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 3,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 3,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 5,
+                "y": 2
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 3,
+                "y": 2
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 5,
+                "y": 2
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 2,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 3,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 4,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 3,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 6,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 3,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 3,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 3,
+                "y": 2
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 4,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 3,
+                "y": 2
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 5,
+                "y": 0
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 2,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 5,
+              "bornSeason": 4
+            }
+          ]
+        }
+      }
+    },
+    "wind-reversal-around-seeding": {
+      "inputFile": "wind-reversal-around-seeding.json",
+      "individual": {
+        "scenarioId": "wind-reversal-around-seeding",
+        "seed": 440022,
+        "rounds": [
+          {
+            "round": 1,
+            "seasonIndex": 0,
+            "seasonName": "第1季·湿",
+            "input": {
+              "method": "individual",
+              "angleDeg": 0,
+              "radius": 1,
+              "channels": {
+                "CH1": true
+              },
+              "edgeCellsOpen": false,
+              "productionOverride": null
+            },
+            "producedDelta": 120,
+            "deliveredTransit": 0,
+            "frozenTransit": 0,
+            "germinationCount": 0,
+            "germinations": [],
+            "ledger": {
+              "ok": true,
+              "produced": 120,
+              "settled": 36,
+              "emerged": 0,
+              "dormant": 36,
+              "lost": 4,
+              "inTransit": 80,
+              "residual": 0,
+              "settledResidual": 0,
+              "byReason": {
+                "divider-blocked": 3,
+                "out-of-bounds": 1
+              }
+            },
+            "sideTotals": {
+              "A": {
+                "side": "A",
+                "produced": 120,
+                "settled": 36,
+                "emerged": 0,
+                "dormant": 36,
+                "lost": 4,
+                "inTransit": 80
+              },
+              "B": {
+                "side": "B",
+                "produced": 0,
+                "settled": 0,
+                "emerged": 0,
+                "dormant": 0,
+                "lost": 0,
+                "inTransit": 0
+              }
+            },
+            "roundGrid": {
+              "1,1": 21,
+              "0,1": 5,
+              "0,0": 4,
+              "0,2": 1,
+              "1,2": 2,
+              "1,0": 3
+            },
+            "statsGrid": {
+              "0,0": {
+                "landed": 4,
+                "emerged": 0,
+                "dormant": 4
+              },
+              "1,0": {
+                "landed": 3,
+                "emerged": 0,
+                "dormant": 3
+              },
+              "2,0": {
+                "landed": 0,
+                "emerged": 0,
+                "dormant": 0
+              },
+              "3,0": {
+                "landed": 0,
+                "emerged": 0,
+                "dormant": 0
+              },
+              "4,0": {
+                "landed": 0,
+                "emerged": 0,
+                "dormant": 0
+              },
+              "0,1": {
+                "landed": 5,
+                "emerged": 0,
+                "dormant": 5
+              },
+              "1,1": {
+                "landed": 21,
+                "emerged": 0,
+                "dormant": 21
+              },
+              "2,1": {
+                "landed": 0,
+                "emerged": 0,
+                "dormant": 0
+              },
+              "3,1": {
+                "landed": 0,
+                "emerged": 0,
+                "dormant": 0
+              },
+              "4,1": {
+                "landed": 0,
+                "emerged": 0,
+                "dormant": 0
+              },
+              "0,2": {
+                "landed": 1,
+                "emerged": 0,
+                "dormant": 1
+              },
+              "1,2": {
+                "landed": 2,
+                "emerged": 0,
+                "dormant": 2
+              },
+              "2,2": {
+                "landed": 0,
+                "emerged": 0,
+                "dormant": 0
+              },
+              "3,2": {
+                "landed": 0,
+                "emerged": 0,
+                "dormant": 0
+              },
+              "4,2": {
+                "landed": 0,
+                "emerged": 0,
+                "dormant": 0
+              }
+            }
+          },
+          {
+            "round": 2,
+            "seasonIndex": 1,
+            "seasonName": "第2季·湿",
+            "input": {
+              "method": "individual",
+              "angleDeg": 180,
+              "radius": 1,
+              "channels": {
+                "CH1": true
+              },
+              "edgeCellsOpen": false,
+              "productionOverride": null
+            },
+            "producedDelta": 120,
+            "deliveredTransit": 80,
+            "frozenTransit": 0,
+            "germinationCount": 36,
+            "germinations": [
+              {
+                "cellId": "1,1",
+                "side": "A",
+                "count": 21
+              },
+              {
+                "cellId": "0,1",
+                "side": "A",
+                "count": 5
+              },
+              {
+                "cellId": "0,0",
+                "side": "A",
+                "count": 4
+              },
+              {
+                "cellId": "0,2",
+                "side": "A",
+                "count": 1
+              },
+              {
+                "cellId": "1,2",
+                "side": "A",
+                "count": 2
+              },
+              {
+                "cellId": "1,0",
+                "side": "A",
+                "count": 3
+              }
+            ],
+            "ledger": {
+              "ok": true,
+              "produced": 240,
+              "settled": 180,
+              "emerged": 36,
+              "dormant": 144,
+              "lost": 45,
+              "inTransit": 15,
+              "residual": 0,
+              "settledResidual": 0,
+              "byReason": {
+                "divider-blocked": 4,
+                "out-of-bounds": 41
+              }
+            },
+            "sideTotals": {
+              "A": {
+                "side": "A",
+                "produced": 240,
+                "settled": 101,
+                "emerged": 36,
+                "dormant": 65,
+                "lost": 45,
+                "inTransit": 15
+              },
+              "B": {
+                "side": "B",
+                "produced": 0,
+                "settled": 79,
+                "emerged": 0,
+                "dormant": 79,
+                "lost": 0,
+                "inTransit": 0
+              }
+            },
+            "roundGrid": {
+              "4,2": 2,
+              "2,0": 8,
+              "3,2": 5,
+              "2,1": 31,
+              "4,1": 5,
+              "3,1": 20,
+              "3,0": 7,
+              "4,0": 1,
+              "0,1": 21,
+              "1,0": 4,
+              "1,1": 19,
+              "0,2": 9,
+              "0,0": 9,
+              "1,2": 3
+            },
+            "statsGrid": {
+              "0,0": {
+                "landed": 13,
+                "emerged": 4,
+                "dormant": 9
+              },
+              "1,0": {
+                "landed": 7,
+                "emerged": 3,
+                "dormant": 4
+              },
+              "2,0": {
+                "landed": 8,
+                "emerged": 0,
+                "dormant": 8
+              },
+              "3,0": {
+                "landed": 7,
+                "emerged": 0,
+                "dormant": 7
+              },
+              "4,0": {
+                "landed": 1,
+                "emerged": 0,
+                "dormant": 1
+              },
+              "0,1": {
+                "landed": 26,
+                "emerged": 5,
+                "dormant": 21
+              },
+              "1,1": {
+                "landed": 40,
+                "emerged": 21,
+                "dormant": 19
+              },
+              "2,1": {
+                "landed": 31,
+                "emerged": 0,
+                "dormant": 31
+              },
+              "3,1": {
+                "landed": 20,
+                "emerged": 0,
+                "dormant": 20
+              },
+              "4,1": {
+                "landed": 5,
+                "emerged": 0,
+                "dormant": 5
+              },
+              "0,2": {
+                "landed": 10,
+                "emerged": 1,
+                "dormant": 9
+              },
+              "1,2": {
+                "landed": 5,
+                "emerged": 2,
+                "dormant": 3
+              },
+              "2,2": {
+                "landed": 0,
+                "emerged": 0,
+                "dormant": 0
+              },
+              "3,2": {
+                "landed": 5,
+                "emerged": 0,
+                "dormant": 5
+              },
+              "4,2": {
+                "landed": 2,
+                "emerged": 0,
+                "dormant": 2
+              }
+            }
+          },
+          {
+            "round": 3,
+            "seasonIndex": 2,
+            "seasonName": "第3季·湿",
+            "input": {
+              "method": "individual",
+              "angleDeg": 180,
+              "radius": 1,
+              "channels": {
+                "CH1": true
+              },
+              "edgeCellsOpen": false,
+              "productionOverride": null
+            },
+            "producedDelta": 120,
+            "deliveredTransit": 15,
+            "frozenTransit": 0,
+            "germinationCount": 144,
+            "germinations": [
+              {
+                "cellId": "4,2",
+                "side": "B",
+                "count": 2
+              },
+              {
+                "cellId": "2,0",
+                "side": "B",
+                "count": 8
+              },
+              {
+                "cellId": "3,2",
+                "side": "B",
+                "count": 5
+              },
+              {
+                "cellId": "2,1",
+                "side": "B",
+                "count": 31
+              },
+              {
+                "cellId": "4,1",
+                "side": "B",
+                "count": 5
+              },
+              {
+                "cellId": "3,1",
+                "side": "B",
+                "count": 20
+              },
+              {
+                "cellId": "3,0",
+                "side": "B",
+                "count": 7
+              },
+              {
+                "cellId": "4,0",
+                "side": "B",
+                "count": 1
+              },
+              {
+                "cellId": "0,1",
+                "side": "A",
+                "count": 21
+              },
+              {
+                "cellId": "1,0",
+                "side": "A",
+                "count": 4
+              },
+              {
+                "cellId": "1,1",
+                "side": "A",
+                "count": 19
+              },
+              {
+                "cellId": "0,2",
+                "side": "A",
+                "count": 9
+              },
+              {
+                "cellId": "0,0",
+                "side": "A",
+                "count": 9
+              },
+              {
+                "cellId": "1,2",
+                "side": "A",
+                "count": 3
+              }
+            ],
+            "ledger": {
+              "ok": true,
+              "produced": 360,
+              "settled": 272,
+              "emerged": 180,
+              "dormant": 92,
+              "lost": 81,
+              "inTransit": 7,
+              "residual": 0,
+              "settledResidual": 0,
+              "byReason": {
+                "divider-blocked": 5,
+                "out-of-bounds": 76
+              }
+            },
+            "sideTotals": {
+              "A": {
+                "side": "A",
+                "produced": 360,
+                "settled": 178,
+                "emerged": 101,
+                "dormant": 77,
+                "lost": 81,
+                "inTransit": 7
+              },
+              "B": {
+                "side": "B",
+                "produced": 0,
+                "settled": 94,
+                "emerged": 79,
+                "dormant": 15,
+                "lost": 0,
+                "inTransit": 0
+              }
+            },
+            "roundGrid": {
+              "2,1": 8,
+              "3,2": 2,
+              "2,0": 4,
+              "3,1": 1,
+              "1,2": 3,
+              "0,2": 14,
+              "0,1": 30,
+              "0,0": 12,
+              "1,1": 15,
+              "1,0": 3
+            },
+            "statsGrid": {
+              "0,0": {
+                "landed": 25,
+                "emerged": 13,
+                "dormant": 12
+              },
+              "1,0": {
+                "landed": 10,
+                "emerged": 7,
+                "dormant": 3
+              },
+              "2,0": {
+                "landed": 12,
+                "emerged": 8,
+                "dormant": 4
+              },
+              "3,0": {
+                "landed": 7,
+                "emerged": 7,
+                "dormant": 0
+              },
+              "4,0": {
+                "landed": 1,
+                "emerged": 1,
+                "dormant": 0
+              },
+              "0,1": {
+                "landed": 56,
+                "emerged": 26,
+                "dormant": 30
+              },
+              "1,1": {
+                "landed": 55,
+                "emerged": 40,
+                "dormant": 15
+              },
+              "2,1": {
+                "landed": 39,
+                "emerged": 31,
+                "dormant": 8
+              },
+              "3,1": {
+                "landed": 21,
+                "emerged": 20,
+                "dormant": 1
+              },
+              "4,1": {
+                "landed": 5,
+                "emerged": 5,
+                "dormant": 0
+              },
+              "0,2": {
+                "landed": 24,
+                "emerged": 10,
+                "dormant": 14
+              },
+              "1,2": {
+                "landed": 8,
+                "emerged": 5,
+                "dormant": 3
+              },
+              "2,2": {
+                "landed": 0,
+                "emerged": 0,
+                "dormant": 0
+              },
+              "3,2": {
+                "landed": 7,
+                "emerged": 5,
+                "dormant": 2
+              },
+              "4,2": {
+                "landed": 2,
+                "emerged": 2,
+                "dormant": 0
+              }
+            }
+          }
+        ],
+        "final": {
+          "totals": {
+            "produced": 360,
+            "settled": 272,
+            "emerged": 180,
+            "lost": 81
+          },
+          "lostByReason": {
+            "divider-blocked": 5,
+            "out-of-bounds": 76
+          },
+          "ledger": {
+            "ok": true,
+            "produced": 360,
+            "settled": 272,
+            "emerged": 180,
+            "dormant": 92,
+            "lost": 81,
+            "inTransit": 7,
+            "residual": 0,
+            "settledResidual": 0,
+            "byReason": {
+              "divider-blocked": 5,
+              "out-of-bounds": 76
+            }
+          },
+          "cellLedger": {
+            "1,1": {
+              "landed": 55,
+              "emerged": 40
+            },
+            "0,1": {
+              "landed": 56,
+              "emerged": 26
+            },
+            "0,0": {
+              "landed": 25,
+              "emerged": 13
+            },
+            "0,2": {
+              "landed": 24,
+              "emerged": 10
+            },
+            "1,2": {
+              "landed": 8,
+              "emerged": 5
+            },
+            "1,0": {
+              "landed": 10,
+              "emerged": 7
+            },
+            "4,2": {
+              "landed": 2,
+              "emerged": 2
+            },
+            "2,0": {
+              "landed": 12,
+              "emerged": 8
+            },
+            "3,2": {
+              "landed": 7,
+              "emerged": 5
+            },
+            "2,1": {
+              "landed": 39,
+              "emerged": 31
+            },
+            "4,1": {
+              "landed": 5,
+              "emerged": 5
+            },
+            "3,1": {
+              "landed": 21,
+              "emerged": 20
+            },
+            "3,0": {
+              "landed": 7,
+              "emerged": 7
+            },
+            "4,0": {
+              "landed": 1,
+              "emerged": 1
+            }
+          },
+          "cohorts": [
+            {
+              "cellId": "2,1",
+              "side": "B",
+              "count": 8,
+              "age": 0,
+              "minAge": 1,
+              "bornRound": 3,
+              "bornSeason": 2
+            },
+            {
+              "cellId": "3,2",
+              "side": "B",
+              "count": 2,
+              "age": 0,
+              "minAge": 1,
+              "bornRound": 3,
+              "bornSeason": 2
+            },
+            {
+              "cellId": "2,0",
+              "side": "B",
+              "count": 4,
+              "age": 0,
+              "minAge": 1,
+              "bornRound": 3,
+              "bornSeason": 2
+            },
+            {
+              "cellId": "3,1",
+              "side": "B",
+              "count": 1,
+              "age": 0,
+              "minAge": 1,
+              "bornRound": 3,
+              "bornSeason": 2
+            },
+            {
+              "cellId": "1,2",
+              "side": "A",
+              "count": 3,
+              "age": 0,
+              "minAge": 1,
+              "bornRound": 3,
+              "bornSeason": 2
+            },
+            {
+              "cellId": "0,2",
+              "side": "A",
+              "count": 14,
+              "age": 0,
+              "minAge": 1,
+              "bornRound": 3,
+              "bornSeason": 2
+            },
+            {
+              "cellId": "0,1",
+              "side": "A",
+              "count": 30,
+              "age": 0,
+              "minAge": 1,
+              "bornRound": 3,
+              "bornSeason": 2
+            },
+            {
+              "cellId": "0,0",
+              "side": "A",
+              "count": 12,
+              "age": 0,
+              "minAge": 1,
+              "bornRound": 3,
+              "bornSeason": 2
+            },
+            {
+              "cellId": "1,1",
+              "side": "A",
+              "count": 15,
+              "age": 0,
+              "minAge": 1,
+              "bornRound": 3,
+              "bornSeason": 2
+            },
+            {
+              "cellId": "1,0",
+              "side": "A",
+              "count": 3,
+              "age": 0,
+              "minAge": 1,
+              "bornRound": 3,
+              "bornSeason": 2
+            }
+          ],
+          "transit": [
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 2,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 3,
+              "bornSeason": 2
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 2,
+                "y": 0
+              },
+              "count": 1,
+              "bornRound": 3,
+              "bornSeason": 2
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 2,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 3,
+              "bornSeason": 2
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 2,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 3,
+              "bornSeason": 2
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 3,
+                "y": 2
+              },
+              "count": 1,
+              "bornRound": 3,
+              "bornSeason": 2
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 2,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 3,
+              "bornSeason": 2
+            },
+            {
+              "channelId": "CH1",
+              "fromSide": "A",
+              "target": {
+                "x": 2,
+                "y": 1
+              },
+              "count": 1,
+              "bornRound": 3,
+              "bornSeason": 2
+            }
+          ]
+        }
+      }
     }
   }
 }

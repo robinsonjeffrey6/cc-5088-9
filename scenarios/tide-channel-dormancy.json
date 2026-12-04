@@ -1,0 +1,90 @@
+{
+  "id": "tide-channel-dormancy",
+  "title": "潮周期通道·休眠唤醒",
+  "subtitle": "小网格手算验收：隔一个潮周期开通的通道，落种跨越闭合前后",
+  "version": 1,
+  "editable": true,
+  "description": "5×3 小网格，A 侧 (1,1) 为种源，中央分界 x=2 上只有 CH1 一条通道。通道隔一个潮周期才开通：第 1/3/5 潮开放，第 2/4/6 潮关闭（tideSchedule 声明，demoScript 逐潮应用）。R1 在开放潮落种，跨界种子进入在途；R2 恰在闭合潮落种，前批冻结在途、新的跨界被分界拦截；R3 重开潮投递冻结批次。休眠最短年龄 1 季，使新沉降种子即便逢湿潮也先休眠，形成按出生轮次排队、次年集中解眠的次序。半径 1.2 的核外侧尾会越出关卡，形成可单独计数的流出（out-of-bounds）。",
+  "seed": 880011,
+  "sourceProduction": 120,
+  "defaults": { "method": "individual", "angleDeg": 0, "radius": 1.2, "production": null },
+  "dormancy": { "minAgeSeasons": 1 },
+  "tideSchedule": {
+    "period": 2,
+    "openOnParity": "odd",
+    "note": "潮周期以轮次计；奇数潮开通、偶数潮关闭，即隔一个潮周期才开通一次。"
+  },
+  "grid": {
+    "cols": 5,
+    "rows": 3,
+    "splitX": 2,
+    "layout": [
+      ".....",
+      ".S...",
+      "....."
+    ],
+    "channels": [
+      { "id": "CH1", "row": 1, "open": true, "label": "隔潮开闭的跨界通道" }
+    ]
+  },
+  "seasons": [
+    {
+      "name": "第1潮·春汛",
+      "moisture": 0.8,
+      "tempC": 16,
+      "germination": { "moistureMin": 0.5, "tempMin": 6, "tempMax": 28 },
+      "note": "湿潮且温度适宜；但最短休眠年龄为 1，新沉降种子先进入休眠。"
+    },
+    {
+      "name": "第2潮·伏旱",
+      "moisture": 0.15,
+      "tempC": 33,
+      "germination": { "moistureMin": 0.5, "tempMin": 6, "tempMax": 28 },
+      "note": "干旱高温，休眠队列即便增龄也不解眠。"
+    },
+    {
+      "name": "第3潮·秋雨",
+      "moisture": 0.62,
+      "tempC": 15,
+      "germination": { "moistureMin": 0.5, "tempMin": 6, "tempMax": 28 },
+      "note": "秋雨恢复墒情，R1/R2 的老队列集中解眠。"
+    },
+    {
+      "name": "第4潮·秋末",
+      "moisture": 0.35,
+      "tempC": 9,
+      "germination": { "moistureMin": 0.5, "tempMin": 6, "tempMax": 28 },
+      "note": "湿度不足，新老队列继续休眠。"
+    },
+    {
+      "name": "第5潮·寒冬",
+      "moisture": 0.25,
+      "tempC": 1,
+      "germination": { "moistureMin": 0.5, "tempMin": 6, "tempMax": 28 },
+      "note": "低温低湿，全部队列维持休眠。"
+    },
+    {
+      "name": "第6潮·开春",
+      "moisture": 0.72,
+      "tempC": 12,
+      "germination": { "moistureMin": 0.5, "tempMin": 6, "tempMax": 28 },
+      "note": "开春条件最佳，越冬队列按出生轮次先后解眠。"
+    }
+  ],
+  "demoScript": {
+    "seed": 880011,
+    "steps": [
+      { "name": "R1 开放潮·东风落种（跨界种子进入在途）", "patch": { "method": "individual", "angleDeg": 0, "radius": 1.2, "channels": { "CH1": true } } },
+      { "name": "R2 闭合潮·东风落种（前批冻结在途，新跨界被分界拦截）", "patch": { "angleDeg": 0, "channels": { "CH1": false } } },
+      { "name": "R3 开放潮·投递冻结批次，秋雨解眠", "patch": { "angleDeg": 0, "channels": { "CH1": true } } },
+      { "name": "R4 闭合潮·秋末", "patch": { "angleDeg": 0, "channels": { "CH1": false } } },
+      { "name": "R5 开放潮·寒冬", "patch": { "angleDeg": 0, "channels": { "CH1": true } } },
+      { "name": "R6 闭合潮·开春，越冬队列按出生次序解眠", "patch": { "angleDeg": 0, "channels": { "CH1": false } } }
+    ]
+  },
+  "specRefs": [
+    "tide-channel: 隔一个潮周期才开通的通道，落种安排在闭合前后",
+    "dormancy-order: 休眠年龄与出生轮次共同决定次年解眠次序",
+    "outflow: 概率质量合法留在休眠或被核尾带出地图，须分开计数"
+  ]
+}

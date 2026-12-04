@@ -1,0 +1,51 @@
+{
+  "id": "wind-reversal-around-seeding",
+  "title": "风向恰在落种前后翻转",
+  "subtitle": "枚举样例：落种前后风向反转，独立核验跨界概率与次年解眠次序",
+  "version": 1,
+  "editable": true,
+  "description": "5×3 小网格，A 侧 (1,1) 为种源，中央分界 x=2 上唯一通道 CH1 通达 B 侧。R1 东风落种：一部分种子沉降在 A 侧进入休眠，一部分经 CH1 进入在途，核外侧尾越出东缘记为越界流出。R2 风向恰在落种前后反转为西风：上一批在途投递 B 侧，R1 休眠队列增龄后于本季解眠，新一批西风种子沉降并越出西缘；R3 维持西风，R2 新队列解眠。休眠最短年龄 1 季，使每一次落种都先休眠、次季解眠，解眠次序按出生轮次排列。",
+  "seed": 440022,
+  "sourceProduction": 120,
+  "defaults": { "method": "individual", "angleDeg": 0, "radius": 1.0, "production": null },
+  "dormancy": { "minAgeSeasons": 1 },
+  "grid": {
+    "cols": 5,
+    "rows": 3,
+    "splitX": 2,
+    "layout": [
+      ".....",
+      ".S...",
+      "....."
+    ],
+    "channels": [
+      { "id": "CH1", "row": 1, "open": true, "label": "唯一跨界通道" }
+    ]
+  },
+  "seasons": [
+    { "name": "第1季·湿", "moisture": 0.8, "tempC": 15, "germination": { "moistureMin": 0.5, "tempMin": 6, "tempMax": 28 } },
+    { "name": "第2季·湿", "moisture": 0.8, "tempC": 15, "germination": { "moistureMin": 0.5, "tempMin": 6, "tempMax": 28 } },
+    { "name": "第3季·湿", "moisture": 0.8, "tempC": 15, "germination": { "moistureMin": 0.5, "tempMin": 6, "tempMax": 28 } }
+  ],
+  "demoScript": {
+    "seed": 440022,
+    "steps": [
+      { "name": "R1 东风落种（部分沉降休眠·部分经 CH1 入途）", "patch": { "method": "individual", "angleDeg": 0, "radius": 1.0, "channels": { "CH1": true } } },
+      { "name": "R2 风向反转为西风（投递在途·R1 队列解眠·西向新沉降）", "patch": { "angleDeg": 180, "radius": 1.0 } },
+      { "name": "R3 维持西风（R2 队列解眠）", "patch": { "angleDeg": 180 } }
+    ]
+  },
+  "enumeration": {
+    "note": "枚举风向反转前后（东风 0° / 西风 180°）在同一核上的跨界与流出概率，供手算独立复核。",
+    "angleBefore": 0,
+    "angleAfter": 180,
+    "radius": 1.0,
+    "transitChannel": "CH1"
+  },
+  "specRefs": [
+    "wind-reversal-around-seeding: 落种前后风向反转的枚举样例",
+    "cross-boundary-probability: 独立核验跨界概率",
+    "dormancy-order: 次年解眠次序按出生轮次排列",
+    "outflow: 固定风序列与自带种子核算越界数"
+  ]
+}

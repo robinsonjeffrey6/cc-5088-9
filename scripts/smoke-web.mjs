@@ -48,6 +48,9 @@ async function httpSmoke(base) {
   const ids = list.scenarios.map((s) => s.id);
   assert(ids.includes('reversible-wind-field'), '场景列表含主场景');
   assert(ids.includes('reversible-wind-field-editable'), '场景列表含工程内可编辑副本');
+  assert(ids.includes('tide-channel-dormancy'), '场景列表含隔潮通道场景');
+  assert(ids.includes('wind-reversal-around-seeding'), '场景列表含风向落种前后反转场景');
+  assert(list.scenarios.some((s) => s.repro), '场景列表含最小复现输入');
   assert(list.scenarios.length >= 6, `场景元数据数量 >= 6（实际 ${list.scenarios.length}）`);
 
   const html = await (await fetch(`${base}/`)).text();
@@ -57,7 +60,7 @@ async function httpSmoke(base) {
     assert(html.includes(marker), `首页含界面锚点 ${marker}`);
   }
 
-  for (const p of ['/web/app.js', '/web/styles.css', '/core/sim.js', '/core/grid.js', '/core/kernel.js', '/core/verify.js', '/core/attribution.js', '/core/reference.js', '/scenarios/reversible-wind-field.json', '/scenarios/editable/reversible-wind-field.editable.json']) {
+  for (const p of ['/web/app.js', '/web/styles.css', '/core/sim.js', '/core/grid.js', '/core/kernel.js', '/core/verify.js', '/core/attribution.js', '/core/reference.js', '/scenarios/reversible-wind-field.json', '/scenarios/editable/reversible-wind-field.editable.json', '/scenarios/tide-channel-dormancy.json', '/scenarios/wind-reversal-around-seeding.json', '/scenarios/repro/tide-dormancy.min-repro.json']) {
     const res = await fetch(`${base}${p}`);
     assert(res.ok, `${p} → ${res.status}`);
   }

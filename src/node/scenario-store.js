@@ -10,6 +10,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 export const PROJECT_ROOT = path.resolve(here, '..', '..');
 export const SCENARIOS_DIR = path.join(PROJECT_ROOT, 'scenarios');
 export const EDITABLE_DIR = path.join(SCENARIOS_DIR, 'editable');
+export const REPRO_DIR = path.join(SCENARIOS_DIR, 'repro');
 
 function slugify(name) {
   const base = String(name ?? 'editable-copy')
@@ -32,6 +33,12 @@ export async function listScenarioFiles() {
     const eds = (await readdir(EDITABLE_DIR)).filter((f) => f.endsWith('.json')).sort();
     for (const file of eds) {
       out.push({ file: `editable/${file}`, relPath: `scenarios/editable/${file}`, editable: true });
+    }
+  }
+  if (existsSync(REPRO_DIR)) {
+    const reps = (await readdir(REPRO_DIR)).filter((f) => f.endsWith('.json')).sort();
+    for (const file of reps) {
+      out.push({ file: `repro/${file}`, relPath: `scenarios/repro/${file}`, editable: false, repro: true });
     }
   }
   return out;
@@ -60,6 +67,7 @@ export async function listScenarios() {
         file: f.file,
         relPath: f.relPath,
         editable: f.editable || sc.editable === true,
+        repro: f.repro === true,
         copyOf: sc.copyOf ?? null,
         seed: sc.seed ?? null,
         rounds: sc.demoScript?.steps?.length ?? 0,

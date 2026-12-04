@@ -118,3 +118,31 @@ function replacer(_key, value) {
 export function approxEqual(a, b, tol = 1e-6) {
   return Math.abs(a - b) <= tol * Math.max(1, Math.abs(a), Math.abs(b));
 }
+
+// 深合并场景：用于把“操作次序/最小复现”叠加到基础场景上，得到可运行的小场景。
+// 数组（layout / seasons / channels / demoScript 等）整体替换，普通对象逐键合并。
+function isPlainObject(v) {
+  return v != null && typeof v === 'object' && !Array.isArray(v);
+}
+
+export function mergeScenario(base, overrides = {}) {
+  const merge = (a, b) => {
+    if (!isPlainObject(b)) return b;
+    const out = isPlainObject(a) ? { ...a } : {};
+    for (const [k, v] of Object.entries(b)) out[k] = isPlainObject(v) ? merge(a?.[k], v) : v;
+    return out;
+  };
+  return merge(structuredClone(base), overrides);
+}
+
+// 读取手算模型生成的已知真值（scenarios/known-values/<id>.json）。
+export async function loadKnownValues(id) {
+  const raw = await readFile(path.join(ROOT, 'scenarios', 'known-values', `${id}.json`), 'utf8');
+  return JSON.parse(raw);
+}
+
+// 读取最小复现输入（scenarios/repro/<file>）。
+export async function loadRepro(file) {
+  const raw = await readFile(path.join(ROOT, 'scenarios', 'repro', file), 'utf8');
+  return JSON.parse(raw);
+}

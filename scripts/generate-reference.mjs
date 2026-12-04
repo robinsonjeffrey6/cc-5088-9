@@ -21,6 +21,8 @@ const scenarioFiles = [
   'impermeable-boundary-no-bounce.json',
   'radius-zero-edge-cells.json',
   'editable/reversible-wind-field.editable.json',
+  'tide-channel-dormancy.json',
+  'wind-reversal-around-seeding.json',
 ];
 
 const reference = {

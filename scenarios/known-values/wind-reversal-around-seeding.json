@@ -1,0 +1,1570 @@
+{
+  "meta": {
+    "id": "wind-reversal-around-seeding",
+    "inputFile": "wind-reversal-around-seeding.json",
+    "source": "仅由 test/support/hand-model.js 手算模型生成；生产引擎不参与",
+    "note": "落点统计格为逐格沉降量；ledger 为累计值；概率为单个种源整轮终态权重。",
+    "rounding": "保留 6 位小数"
+  },
+  "seed": 440022,
+  "sourceId": "1,1",
+  "crossBoundary": {
+    "angleBefore": {
+      "config": {
+        "label": "angleBefore",
+        "angleDeg": 0,
+        "radius": 1,
+        "channels": {
+          "CH1": true
+        }
+      },
+      "transit": 0.576686,
+      "dividerBlocked": 0.063727,
+      "otherLoss": {
+        "out-of-bounds": 0.018013
+      },
+      "landed": 0.341574,
+      "total": 1
+    },
+    "angleAfter": {
+      "config": {
+        "label": "angleAfter",
+        "angleDeg": 180,
+        "radius": 1,
+        "channels": {
+          "CH1": true
+        }
+      },
+      "transit": 0.087995,
+      "dividerBlocked": 0.01619,
+      "otherLoss": {
+        "out-of-bounds": 0.299066
+      },
+      "landed": 0.596749,
+      "total": 1
+    },
+    "closed": {
+      "config": {
+        "label": "closed",
+        "angleDeg": 0,
+        "radius": 1,
+        "channels": {
+          "CH1": false
+        }
+      },
+      "transit": 0,
+      "dividerBlocked": 0.640413,
+      "otherLoss": {
+        "out-of-bounds": 0.018013
+      },
+      "landed": 0.341574,
+      "total": 1
+    }
+  },
+  "fixedWindSequence": {
+    "angles": [
+      0,
+      180,
+      180
+    ],
+    "seed": 440022,
+    "reverseRound": 2,
+    "reverseAngle": 180,
+    "perRound": [
+      {
+        "round": 1,
+        "angleDeg": 0,
+        "outOfBoundsCumulative": 1,
+        "outOfBoundsDelta": 1,
+        "dividerBlockedCumulative": 3,
+        "dividerBlockedDelta": 3,
+        "lost": 4,
+        "inTransit": 80,
+        "deliveredTransit": 0,
+        "roundGrid": {
+          "1,1": 21,
+          "0,1": 5,
+          "0,0": 4,
+          "0,2": 1,
+          "1,2": 2,
+          "1,0": 3
+        }
+      },
+      {
+        "round": 2,
+        "angleDeg": 180,
+        "outOfBoundsCumulative": 41,
+        "outOfBoundsDelta": 40,
+        "dividerBlockedCumulative": 4,
+        "dividerBlockedDelta": 1,
+        "lost": 45,
+        "inTransit": 15,
+        "deliveredTransit": 80,
+        "roundGrid": {
+          "4,2": 2,
+          "2,0": 8,
+          "3,2": 5,
+          "2,1": 31,
+          "4,1": 5,
+          "3,1": 20,
+          "3,0": 7,
+          "4,0": 1,
+          "0,1": 21,
+          "1,0": 4,
+          "1,1": 19,
+          "0,2": 9,
+          "0,0": 9,
+          "1,2": 3
+        }
+      },
+      {
+        "round": 3,
+        "angleDeg": 180,
+        "outOfBoundsCumulative": 76,
+        "outOfBoundsDelta": 35,
+        "dividerBlockedCumulative": 5,
+        "dividerBlockedDelta": 1,
+        "lost": 81,
+        "inTransit": 7,
+        "deliveredTransit": 15,
+        "roundGrid": {
+          "2,1": 8,
+          "3,2": 2,
+          "2,0": 4,
+          "3,1": 1,
+          "1,2": 3,
+          "0,2": 14,
+          "0,1": 30,
+          "0,0": 12,
+          "1,1": 15,
+          "1,0": 3
+        }
+      }
+    ],
+    "totalOutOfBounds": 76
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "seasonIndex": 0,
+      "seasonName": "第1季·湿",
+      "angleDeg": 0,
+      "channels": {
+        "CH1": true
+      },
+      "producedDelta": 120,
+      "ledger": {
+        "produced": 120,
+        "settled": 36,
+        "emerged": 0,
+        "dormant": 36,
+        "lost": 4,
+        "inTransit": 80,
+        "byReason": {
+          "divider-blocked": 3,
+          "out-of-bounds": 1
+        }
+      },
+      "roundGrid": {
+        "1,1": 21,
+        "0,1": 5,
+        "0,0": 4,
+        "0,2": 1,
+        "1,2": 2,
+        "1,0": 3
+      },
+      "germinations": [],
+      "germinationByBornRound": {},
+      "cohorts": [
+        {
+          "cellId": "1,1",
+          "side": "A",
+          "count": 21,
+          "age": 0,
+          "bornRound": 1
+        },
+        {
+          "cellId": "0,1",
+          "side": "A",
+          "count": 5,
+          "age": 0,
+          "bornRound": 1
+        },
+        {
+          "cellId": "0,0",
+          "side": "A",
+          "count": 4,
+          "age": 0,
+          "bornRound": 1
+        },
+        {
+          "cellId": "0,2",
+          "side": "A",
+          "count": 1,
+          "age": 0,
+          "bornRound": 1
+        },
+        {
+          "cellId": "1,2",
+          "side": "A",
+          "count": 2,
+          "age": 0,
+          "bornRound": 1
+        },
+        {
+          "cellId": "1,0",
+          "side": "A",
+          "count": 3,
+          "age": 0,
+          "bornRound": 1
+        }
+      ],
+      "transit": [
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 4,
+            "y": 2
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 0
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 3,
+            "y": 2
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 0
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 4,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 3,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 3,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 3,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 0
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 0
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 3,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 3,
+            "y": 0
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 3,
+            "y": 0
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 3,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 3,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 3,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 4,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 0
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 3,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 0
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 4,
+            "y": 0
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 3,
+            "y": 2
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 3,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 3,
+            "y": 0
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 3,
+            "y": -1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 3,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 3,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 3,
+            "y": 2
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 3,
+            "y": 0
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 0
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 3,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 3,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 3,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 4,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 3,
+            "y": 2
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 3,
+            "y": 0
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 3,
+            "y": 2
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 4,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 0
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 3,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 3,
+            "y": 0
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 3,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 3,
+            "y": 0
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 3,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 4,
+            "y": 2
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 4,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 3,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 3,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 3,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        }
+      ],
+      "sideTotals": {
+        "A": {
+          "produced": 120,
+          "settled": 36,
+          "emerged": 0,
+          "dormant": 36,
+          "lost": 4,
+          "inTransit": 80
+        },
+        "B": {
+          "produced": 0,
+          "settled": 0,
+          "emerged": 0,
+          "dormant": 0,
+          "lost": 0,
+          "inTransit": 0
+        }
+      }
+    },
+    {
+      "round": 2,
+      "seasonIndex": 1,
+      "seasonName": "第2季·湿",
+      "angleDeg": 180,
+      "channels": {
+        "CH1": true
+      },
+      "producedDelta": 120,
+      "ledger": {
+        "produced": 240,
+        "settled": 180,
+        "emerged": 36,
+        "dormant": 144,
+        "lost": 45,
+        "inTransit": 15,
+        "byReason": {
+          "divider-blocked": 4,
+          "out-of-bounds": 41
+        }
+      },
+      "roundGrid": {
+        "4,2": 2,
+        "2,0": 8,
+        "3,2": 5,
+        "2,1": 31,
+        "4,1": 5,
+        "3,1": 20,
+        "3,0": 7,
+        "4,0": 1,
+        "0,1": 21,
+        "1,0": 4,
+        "1,1": 19,
+        "0,2": 9,
+        "0,0": 9,
+        "1,2": 3
+      },
+      "germinations": [
+        {
+          "cellId": "1,1",
+          "side": "A",
+          "count": 21
+        },
+        {
+          "cellId": "0,1",
+          "side": "A",
+          "count": 5
+        },
+        {
+          "cellId": "0,0",
+          "side": "A",
+          "count": 4
+        },
+        {
+          "cellId": "0,2",
+          "side": "A",
+          "count": 1
+        },
+        {
+          "cellId": "1,2",
+          "side": "A",
+          "count": 2
+        },
+        {
+          "cellId": "1,0",
+          "side": "A",
+          "count": 3
+        }
+      ],
+      "germinationByBornRound": {
+        "1": 36
+      },
+      "cohorts": [
+        {
+          "cellId": "4,2",
+          "side": "B",
+          "count": 2,
+          "age": 0,
+          "bornRound": 2
+        },
+        {
+          "cellId": "2,0",
+          "side": "B",
+          "count": 8,
+          "age": 0,
+          "bornRound": 2
+        },
+        {
+          "cellId": "3,2",
+          "side": "B",
+          "count": 5,
+          "age": 0,
+          "bornRound": 2
+        },
+        {
+          "cellId": "2,1",
+          "side": "B",
+          "count": 31,
+          "age": 0,
+          "bornRound": 2
+        },
+        {
+          "cellId": "4,1",
+          "side": "B",
+          "count": 5,
+          "age": 0,
+          "bornRound": 2
+        },
+        {
+          "cellId": "3,1",
+          "side": "B",
+          "count": 20,
+          "age": 0,
+          "bornRound": 2
+        },
+        {
+          "cellId": "3,0",
+          "side": "B",
+          "count": 7,
+          "age": 0,
+          "bornRound": 2
+        },
+        {
+          "cellId": "4,0",
+          "side": "B",
+          "count": 1,
+          "age": 0,
+          "bornRound": 2
+        },
+        {
+          "cellId": "0,1",
+          "side": "A",
+          "count": 21,
+          "age": 0,
+          "bornRound": 2
+        },
+        {
+          "cellId": "1,0",
+          "side": "A",
+          "count": 4,
+          "age": 0,
+          "bornRound": 2
+        },
+        {
+          "cellId": "1,1",
+          "side": "A",
+          "count": 19,
+          "age": 0,
+          "bornRound": 2
+        },
+        {
+          "cellId": "0,2",
+          "side": "A",
+          "count": 9,
+          "age": 0,
+          "bornRound": 2
+        },
+        {
+          "cellId": "0,0",
+          "side": "A",
+          "count": 9,
+          "age": 0,
+          "bornRound": 2
+        },
+        {
+          "cellId": "1,2",
+          "side": "A",
+          "count": 3,
+          "age": 0,
+          "bornRound": 2
+        }
+      ],
+      "transit": [
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 3,
+            "y": 2
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 0
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 3,
+            "y": 2
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 0
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 0
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 3,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 0
+          }
+        }
+      ],
+      "sideTotals": {
+        "A": {
+          "produced": 240,
+          "settled": 101,
+          "emerged": 36,
+          "dormant": 65,
+          "lost": 45,
+          "inTransit": 15
+        },
+        "B": {
+          "produced": 0,
+          "settled": 79,
+          "emerged": 0,
+          "dormant": 79,
+          "lost": 0,
+          "inTransit": 0
+        }
+      }
+    },
+    {
+      "round": 3,
+      "seasonIndex": 2,
+      "seasonName": "第3季·湿",
+      "angleDeg": 180,
+      "channels": {
+        "CH1": true
+      },
+      "producedDelta": 120,
+      "ledger": {
+        "produced": 360,
+        "settled": 272,
+        "emerged": 180,
+        "dormant": 92,
+        "lost": 81,
+        "inTransit": 7,
+        "byReason": {
+          "divider-blocked": 5,
+          "out-of-bounds": 76
+        }
+      },
+      "roundGrid": {
+        "2,1": 8,
+        "3,2": 2,
+        "2,0": 4,
+        "3,1": 1,
+        "1,2": 3,
+        "0,2": 14,
+        "0,1": 30,
+        "0,0": 12,
+        "1,1": 15,
+        "1,0": 3
+      },
+      "germinations": [
+        {
+          "cellId": "4,2",
+          "side": "B",
+          "count": 2
+        },
+        {
+          "cellId": "2,0",
+          "side": "B",
+          "count": 8
+        },
+        {
+          "cellId": "3,2",
+          "side": "B",
+          "count": 5
+        },
+        {
+          "cellId": "2,1",
+          "side": "B",
+          "count": 31
+        },
+        {
+          "cellId": "4,1",
+          "side": "B",
+          "count": 5
+        },
+        {
+          "cellId": "3,1",
+          "side": "B",
+          "count": 20
+        },
+        {
+          "cellId": "3,0",
+          "side": "B",
+          "count": 7
+        },
+        {
+          "cellId": "4,0",
+          "side": "B",
+          "count": 1
+        },
+        {
+          "cellId": "0,1",
+          "side": "A",
+          "count": 21
+        },
+        {
+          "cellId": "1,0",
+          "side": "A",
+          "count": 4
+        },
+        {
+          "cellId": "1,1",
+          "side": "A",
+          "count": 19
+        },
+        {
+          "cellId": "0,2",
+          "side": "A",
+          "count": 9
+        },
+        {
+          "cellId": "0,0",
+          "side": "A",
+          "count": 9
+        },
+        {
+          "cellId": "1,2",
+          "side": "A",
+          "count": 3
+        }
+      ],
+      "germinationByBornRound": {
+        "2": 144
+      },
+      "cohorts": [
+        {
+          "cellId": "2,1",
+          "side": "B",
+          "count": 8,
+          "age": 0,
+          "bornRound": 3
+        },
+        {
+          "cellId": "3,2",
+          "side": "B",
+          "count": 2,
+          "age": 0,
+          "bornRound": 3
+        },
+        {
+          "cellId": "2,0",
+          "side": "B",
+          "count": 4,
+          "age": 0,
+          "bornRound": 3
+        },
+        {
+          "cellId": "3,1",
+          "side": "B",
+          "count": 1,
+          "age": 0,
+          "bornRound": 3
+        },
+        {
+          "cellId": "1,2",
+          "side": "A",
+          "count": 3,
+          "age": 0,
+          "bornRound": 3
+        },
+        {
+          "cellId": "0,2",
+          "side": "A",
+          "count": 14,
+          "age": 0,
+          "bornRound": 3
+        },
+        {
+          "cellId": "0,1",
+          "side": "A",
+          "count": 30,
+          "age": 0,
+          "bornRound": 3
+        },
+        {
+          "cellId": "0,0",
+          "side": "A",
+          "count": 12,
+          "age": 0,
+          "bornRound": 3
+        },
+        {
+          "cellId": "1,1",
+          "side": "A",
+          "count": 15,
+          "age": 0,
+          "bornRound": 3
+        },
+        {
+          "cellId": "1,0",
+          "side": "A",
+          "count": 3,
+          "age": 0,
+          "bornRound": 3
+        }
+      ],
+      "transit": [
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 0
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 3,
+            "y": 2
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        },
+        {
+          "channelId": "CH1",
+          "fromSide": "A",
+          "count": 1,
+          "target": {
+            "x": 2,
+            "y": 1
+          }
+        }
+      ],
+      "sideTotals": {
+        "A": {
+          "produced": 360,
+          "settled": 178,
+          "emerged": 101,
+          "dormant": 77,
+          "lost": 81,
+          "inTransit": 7
+        },
+        "B": {
+          "produced": 0,
+          "settled": 94,
+          "emerged": 79,
+          "dormant": 15,
+          "lost": 0,
+          "inTransit": 0
+        }
+      }
+    }
+  ],
+  "final": {
+    "totals": {
+      "produced": 360,
+      "settled": 272,
+      "emerged": 180,
+      "lost": 81
+    },
+    "dormant": 92,
+    "inTransit": 7,
+    "lostByReason": {
+      "divider-blocked": 5,
+      "out-of-bounds": 76
+    }
+  }
+}

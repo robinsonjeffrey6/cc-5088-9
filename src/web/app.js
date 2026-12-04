@@ -57,7 +57,7 @@ async function init() {
     for (const meta of App.scenarioMetas) {
       const opt = document.createElement('option');
       opt.value = meta.relPath;
-      opt.textContent = `${meta.title}${meta.editable ? '（可编辑副本）' : ''}`;
+      opt.textContent = `${meta.title}${meta.editable ? '（可编辑副本）' : ''}${meta.repro ? '（最小复现）' : ''}`;
       select.appendChild(opt);
     }
     const params = new URLSearchParams(location.search);
@@ -115,6 +115,15 @@ function buildChannelControls() {
   }
   if (App.grid.channels.length === 0) {
     box.innerHTML = '<p class="hint">本场景没有内部分界通道。</p>';
+  }
+  const tide = App.scenario?.tideSchedule;
+  if (tide) {
+    const note = document.createElement('p');
+    note.className = 'hint';
+    const parityText = tide.openOnParity === 'odd' ? '奇数潮开通、偶数潮关闭' : '偶数潮开通、奇数潮关闭';
+    const tail = tide.note ? ' · ' + String(tide.note).replace(/。+$/, '') : '';
+    note.textContent = `潮周期 ${tide.period}：${parityText}${tail}。手动推进时请在“推进一轮落种”前先按当前潮的开合勾选通道。`;
+    box.appendChild(note);
   }
   $('#edgeOpenChk').checked = App.scenario.grid?.edgeCellsOpen === true;
 }
@@ -325,7 +334,7 @@ async function saveCopy() {
     for (const meta of App.scenarioMetas) {
       const opt = document.createElement('option');
       opt.value = meta.relPath;
-      opt.textContent = `${meta.title}${meta.editable ? '（可编辑副本）' : ''}`;
+      opt.textContent = `${meta.title}${meta.editable ? '（可编辑副本）' : ''}${meta.repro ? '（最小复现）' : ''}`;
       select.appendChild(opt);
     }
     select.value = saved.relPath;

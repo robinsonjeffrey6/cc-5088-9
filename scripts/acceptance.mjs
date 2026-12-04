@@ -29,6 +29,8 @@ const SCENARIO_RELS = [
   'impermeable-boundary-no-bounce.json',
   'radius-zero-edge-cells.json',
   'editable/reversible-wind-field.editable.json',
+  'tide-channel-dormancy.json',
+  'wind-reversal-around-seeding.json',
 ];
 
 const results = [];
@@ -73,7 +75,7 @@ async function main() {
   /* ---------- A. 输入与参考数值收进工程 ---------- */
   section('A. 场景输入与参考数值工程化');
 
-  await check('A1', '5 个场景 JSON 齐备且含网格/季节/脚本等有效输入', async () => {
+  await check('A1', '7 个场景 JSON 齐备且含网格/季节/脚本等有效输入', async () => {
     const missing = [];
     for (const [rel, sc] of Object.entries(scenarios)) {
       if (!sc.id || !Array.isArray(sc.grid?.layout) || !Array.isArray(sc.seasons) || !sc.demoScript?.steps?.length) {
@@ -355,7 +357,7 @@ async function main() {
   /* ---------- H. 恒等式全场景全配置 ---------- */
   section('H. 预期恒等式：P = S + L + T；S = E + D');
 
-  await check('H1', '全部 5 个场景的演示脚本逐轮满足守恒恒等式，统计格与事件流一致', async () => {
+  await check('H1', '全部 7 个场景的演示脚本逐轮满足守恒恒等式，统计格与事件流一致', async () => {
     const summary = [];
     for (const rel of SCENARIO_RELS) {
       const sc = scenarios[rel];
@@ -523,10 +525,10 @@ async function main() {
     return { artifactDir: path.relative(ROOT, dir), files };
   });
 
-  await check('K2', '测试套件中存在“落点统计格单独核算”与全部 12 个测试文件', async () => {
+  await check('K2', '测试套件中存在“落点统计格单独核算”与全部 15 个测试文件', async () => {
     const testDir = path.join(ROOT, 'test');
     const files = (await readdir(testDir)).filter((f) => f.endsWith('.test.js')).sort();
-    if (files.length < 12) throw new Error(`测试文件数 ${files.length} < 12`);
+    if (files.length < 15) throw new Error(`测试文件数 ${files.length} < 15`);
     const conservationTest = await readFile(path.join(testDir, '02-conservation.test.js'), 'utf8');
     const statsTest = await readFile(path.join(testDir, '08-stats-attribution.test.js'), 'utf8');
     if (!conservationTest.includes('state.landings.filter') || !statsTest.includes('roundFromEvents')) {
@@ -638,6 +640,210 @@ async function main() {
     }
   });
 
+  /* ---------- O. 手算验收：休眠/流出、隔潮通道、失败种源 ---------- */
+  section('O. 手算小网格独立验收：隔潮通道 + 休眠/流出两去向 + 失败种源');
+
+  const handModel = await import('../test/support/hand-model.js');
+
+  await check('O1', '手算模型与生产引擎在 7 个场景逐轮逐格一致（第二条独立计算路径）', async () => {
+    const mismatches = [];
+    for (const rel of SCENARIO_RELS) {
+      const sc = scenarios[rel];
+      const prod = runScript(sc, sc.demoScript);
+      const hand = handModel.handRun(sc, sc.demoScript);
+      const grid = buildGrid(sc);
+      for (let i = 0; i < prod.records.length; i++) {
+        const diff = handModel.handDiffStats(prod.records[i], hand.records[i], grid, 1e-9);
+        if (!diff.equal) mismatches.push({ scenario: sc.id, round: i + 1, first: diff.rows[0] });
+      }
+    }
+    if (mismatches.length) throw new Error(`手算与引擎不一致: ${JSON.stringify(mismatches.slice(0, 2))}`);
+    return { scenarios: SCENARIO_RELS.length, independentPath: 'test/support/hand-model.js' };
+  });
+
+  await check('O2', '同一地块总量、两种去向：开通道留休眠/在途，闭通道计分界流出（当前地块总量相同）', async () => {
+    const sc = scenarios['tide-channel-dormancy.json'];
+    const a = createState(sc, { seed: sc.seed });
+    const b = createState(sc, { seed: sc.seed });
+    const cfg = { method: 'individual', angleDeg: 0, radius: sc.defaults.radius };
+    const ra = step(a, sc, { ...cfg, channels: { CH1: true } });
+    const rb = step(b, sc, { ...cfg, channels: { CH1: false } });
+    const ids = new Set([...Object.keys(ra.roundGrid), ...Object.keys(rb.roundGrid)]);
+    for (const id of ids) if (!approx(ra.roundGrid[id] ?? 0, rb.roundGrid[id] ?? 0, 1e-9)) throw new Error(`逐格落点不同: ${id}`);
+    if (!(ra.ledger.settled === rb.ledger.settled)) throw new Error('当前地块总量应相同');
+    if (!(ra.ledger.inTransit > 0)) throw new Error('开通道应留休眠/在途');
+    if (!(rb.ledger.inTransit === 0)) throw new Error('闭通道不应有在途');
+    const transitOpen = ra.ledger.inTransit;
+    const blockedOpen = ra.ledger.byReason['divider-blocked'] ?? 0;
+    const blockedClosed = rb.ledger.byReason['divider-blocked'] ?? 0;
+    if (!approx(transitOpen + blockedOpen, blockedClosed, 1e-9)) throw new Error(`同量去向不同: 开=${transitOpen + blockedOpen} 闭=${blockedClosed}`);
+    return { settled: ra.ledger.settled, open: { transit: transitOpen, blocked: blockedOpen }, closed: { blocked: blockedClosed } };
+  });
+
+  await check('O3', '漏休眠 / 漏流出两套夹具各漏一类去向；靠下一季萌发位置与流出计数区分', async () => {
+    const sc = scenarios['wind-reversal-around-seeding.json'];
+    const open = runScript(sc, sc.demoScript);
+    const closedSteps = sc.demoScript.steps.map((s, i) => i === 0 ? { name: s.name, patch: { ...s.patch, channels: { CH1: false } } } : s);
+    const closed = runScript(sc, { ...sc.demoScript, steps: closedSteps });
+    const germOpenB = open.state.germinations.filter((g) => g.side === 'B').reduce((s, g) => s + g.count, 0);
+    const germClosedB = closed.state.germinations.filter((g) => g.side === 'B').reduce((s, g) => s + g.count, 0);
+    if (!(germOpenB > 0)) throw new Error('开放分支下一季应在 B 侧萌发');
+    if (!(germClosedB === 0)) throw new Error('闭合分支不应有 B 侧萌发');
+    if (!(closed.records.at(-1).ledger.lost > open.records.at(-1).ledger.lost)) throw new Error('闭合分支流出计数应更多');
+    const emergedOnly = open.state.germinations.filter((g) => g.round === 1).reduce((s, g) => s + g.count, 0);
+    if (!(emergedOnly === 0)) throw new Error('漏休眠夹具在 R1 得 0，无法解释沉降');
+    return { germOpenB, germClosedB, lostOpen: open.records.at(-1).ledger.lost, lostClosed: closed.records.at(-1).ledger.lost };
+  });
+
+  await check('O4', '隔潮开通的通道：tideSchedule 与脚本开合序列一致，在途冻结/投递/次季解眠可复验', async () => {
+    const sc = scenarios['tide-channel-dormancy.json'];
+    const { records } = runScript(sc, sc.demoScript);
+    const applied = records.map((r) => r.input.channels.CH1 !== false);
+    // 奇数潮开、偶数潮关。
+    const expected = records.map((r) => (r.round % 2 === 1));
+    if (JSON.stringify(applied) !== JSON.stringify(expected)) throw new Error(`开合序列 ${applied} 与隔潮规律 ${expected} 不一致（tideSchedule=${JSON.stringify(sc.tideSchedule)}）`);
+    if (!(records[0].ledger.inTransit > 0)) throw new Error('R1 开放潮应有在途');
+    if (records[1].frozenTransit !== records[0].ledger.inTransit) throw new Error('R2 闭合潮应冻结完整在途');
+    if (records[2].deliveredTransit !== records[0].ledger.inTransit) throw new Error('R3 重开潮应投递冻结批次');
+    return { appliedTides: applied, frozen: records[1].frozenTransit, delivered: records[2].deliveredTransit };
+  });
+
+  await check('O5', '失败种源保留：错位已知真值触发断言失败，test-results 落盘种子/记录/局部结果', async () => {
+    const name = 'acceptance-hand-failure-seed';
+    const sc = scenarios['tide-channel-dormancy.json'];
+    let caught = null;
+    try {
+      await preserveOnFailure(name, async () => {
+        const kv = JSON.parse(await readFile(path.join(ROOT, 'scenarios', 'known-values', 'tide-channel-dormancy.json'), 'utf8'));
+        const state = createState(sc, { seed: kv.seed });
+        const r1 = step(state, sc, sc.demoScript.steps[0].patch);
+        if (r1.ledger.inTransit !== kv.rounds[0].ledger.inTransit + 5) throw new Error(`故意错位真值应失败（实际 ${r1.ledger.inTransit}）`);
+      }, async () => {
+        const kv = JSON.parse(await readFile(path.join(ROOT, 'scenarios', 'known-values', 'tide-channel-dormancy.json'), 'utf8'));
+        const state = createState(sc, { seed: kv.seed });
+        const r1 = step(state, sc, sc.demoScript.steps[0].patch);
+        return { state, records: [r1], extra: { seed: kv.seed, mutatedExpected: kv.rounds[0].ledger.inTransit + 5 } };
+      });
+    } catch (err) { caught = err; }
+    if (!caught || !/故意错位真值/.test(caught.message)) throw new Error('故意错位真值应触发并以原错误抛出');
+    const runDir = path.join(RESULTS_DIR, name);
+    const dirs = (await readdir(runDir)).sort();
+    if (!dirs.length) throw new Error('失败工件目录未创建');
+    const latest = path.join(runDir, dirs.at(-1));
+    const files = await readdir(latest);
+    for (const f of ['failure.json', 'state.json', 'records.json', 'local-results.json']) {
+      if (!files.includes(f)) throw new Error(`失败种源工件缺少 ${f}`);
+    }
+    const local = JSON.parse(await readFile(path.join(latest, 'local-results.json'), 'utf8'));
+    if (local.mutatedExpected === undefined) throw new Error('局部结果缺少错位真值上下文');
+    return { artifactDir: path.relative(ROOT, latest), files, seed: local.seed };
+  });
+
+  /* ---------- P. 手算验收：风向反转枚举、落点统计格、越界与真值灵敏度 ---------- */
+  section('P. 风向恰在落种前后翻转：枚举跨界概率、越界计数、落点统计格与真值灵敏度');
+
+  await check('P1', '0°→180° 跨界概率枚举：在途/拦截/越界逐项手算且归一；核镜像误差 < 1e-12', async () => {
+    const sc = scenarios['wind-reversal-around-seeding.json'];
+    const handGrid = handModel.buildHandGrid(sc);
+    const src = handGrid.sources[0];
+    for (const angle of [0, 180]) {
+      const p = handModel.handCrossBoundaryProbabilities(handGrid, src, { angleDeg: angle, radius: sc.defaults.radius, channels: { CH1: true } });
+      const sum = p.landed + p.transit + p.dividerBlocked + Object.values(p.otherLoss).reduce((s, v) => s + v, 0);
+      if (!approx(sum, 1, 1e-12)) throw new Error(`angle=${angle} 终态概率和 ${sum} != 1`);
+    }
+    const east = handModel.handKernelTable(0, sc.defaults.radius);
+    const west = handModel.handKernelTable(180, sc.defaults.radius);
+    let err = 0;
+    for (const o of west.offsets) err = Math.max(err, Math.abs((east.byDelta.get(`${-o.dx},${-o.dy}`) ?? 0) - o.w));
+    if (!(err < 1e-12)) throw new Error(`核镜像误差 ${err} >= 1e-12`);
+    const open = handModel.handCrossBoundaryProbabilities(handGrid, src, { angleDeg: 0, radius: sc.defaults.radius, channels: { CH1: true } });
+    const closed = handModel.handCrossBoundaryProbabilities(handGrid, src, { angleDeg: 0, radius: sc.defaults.radius, channels: { CH1: false } });
+    if (!approx(open.landed, closed.landed, 1e-12)) throw new Error('本地沉降概率应不随通道开合变化');
+    return { mirrorErr: err, openTransit: Number(open.transit.toFixed(4)), closedBlocked: Number(closed.dividerBlocked.toFixed(4)) };
+  });
+
+  await check('P2', '落点统计格绕开生产扩散实现：手算逐格对照，失败位置可精确定位', async () => {
+    const sc = scenarios['wind-reversal-around-seeding.json'];
+    const grid = buildGrid(sc);
+    const prod = runScript(sc, sc.demoScript);
+    const hand = handModel.handRun(sc, sc.demoScript);
+    for (let i = 0; i < prod.records.length; i++) {
+      const diff = handModel.handDiffStats(prod.records[i], hand.records[i], grid, 1e-9);
+      if (!diff.equal) throw new Error(`R${i + 1} 手算不一致于 ${JSON.stringify(diff.rows[0])}`);
+    }
+    // 失败定位探针。
+    const tampered = JSON.parse(JSON.stringify(prod.records[1]));
+    tampered.statsGrid['2,1'].landed += 3;
+    const probe = handModel.handDiffStats(tampered, prod.records[1], grid, 1e-9);
+    if (probe.equal || probe.rows[0].cellId !== '2,1') throw new Error(`失败定位探针未命中 (2,1): ${JSON.stringify(probe.rows[0])}`);
+    return { rounds: prod.records.length, failureProbe: probe.rows[0].cellId };
+  });
+
+  await check('P3', '固定风序列 [0°,180°,180°] + 自带种子：逐轮越界增量与累计越界等于手算，保留一次反向扩散', async () => {
+    const sc = scenarios['wind-reversal-around-seeding.json'];
+    const kv = JSON.parse(await readFile(path.join(ROOT, 'scenarios', 'known-values', 'wind-reversal-around-seeding.json'), 'utf8'));
+    const fw = kv.fixedWindSequence;
+    const script = { seed: fw.seed, steps: fw.angles.map((angleDeg) => ({ patch: { method: 'individual', angleDeg, radius: sc.defaults.radius, channels: { CH1: true } } })) };
+    const { records, state } = runScript(sc, script);
+    let prev = 0;
+    for (let i = 0; i < records.length; i++) {
+      const cum = records[i].ledger.byReason['out-of-bounds'] ?? 0;
+      if (!approx(cum - prev, fw.perRound[i].outOfBoundsDelta, 1e-9)) throw new Error(`R${i + 1} 越界增量不符`);
+      prev = cum;
+    }
+    if (!approx(state.lostByReason['out-of-bounds'] ?? 0, fw.totalOutOfBounds, 1e-9)) throw new Error('累计越界不符');
+    // 反向扩散：只看 dispersal 直接沉降，西风把落点拉回 A 侧。
+    const d1 = {}; const d2 = {};
+    for (const ev of state.landings.filter((e) => e.round === fw.reverseRound - 1 && e.via === 'dispersal')) d1[ev.cellId] = (d1[ev.cellId] ?? 0) + ev.amount;
+    for (const ev of state.landings.filter((e) => e.round === fw.reverseRound && e.via === 'dispersal')) d2[ev.cellId] = (d2[ev.cellId] ?? 0) + ev.amount;
+    const sideSum = (m, pred) => Object.keys(m).filter((id) => pred(Number(id.split(',')[0]))).reduce((s, id) => s + m[id], 0);
+    const eastA = sideSum(d1, (x) => x < 2);
+    const westA = sideSum(d2, (x) => x < 2);
+    if (!(westA > eastA)) throw new Error(`反向扩散应把直接沉降拉回 A 侧：东=${eastA} 西=${westA}`);
+    return { perRoundOob: fw.perRound.map((p) => p.outOfBoundsDelta), totalOob: state.lostByReason['out-of-bounds'], reverseA: { east: Number(eastA.toFixed(3)), west: Number(westA.toFixed(3)) } };
+  });
+
+  await check('P4', '变动风向反转种子地的已知真值：逐格真值断言灵敏度验证（篡改一格即失败并保留工件）', async () => {
+    const name = 'acceptance-knowntruth-sensitivity';
+    const sc = scenarios['wind-reversal-around-seeding.json'];
+    const kv = JSON.parse(await readFile(path.join(ROOT, 'scenarios', 'known-values', 'wind-reversal-around-seeding.json'), 'utf8'));
+    const mutated = JSON.parse(JSON.stringify(kv));
+    mutated.rounds[1].roundGrid['2,1'] = (mutated.rounds[1].roundGrid['2,1'] ?? 0) + 1;
+    const { records } = runScript(sc, sc.demoScript);
+    const got = records[1].roundGrid['2,1'] ?? 0;
+    const want = mutated.rounds[1].roundGrid['2,1'];
+    let failed = null;
+    try {
+      await preserveOnFailure(name, async () => {
+        if (!approx(got, want, 1e-9)) throw new Error(`篡改真值后逐格断言应失败：格(2,1) 实际 ${got} 期望(改) ${want}`);
+      }, () => ({ records, extra: { mutatedCell: '2,1', mutatedRound: 2 } }));
+    } catch (err) { failed = err; }
+    if (!failed) throw new Error('篡改真值后断言应失败');
+    const dirs = (await readdir(path.join(RESULTS_DIR, name)).catch(() => [])).sort();
+    if (!dirs.length) throw new Error('灵敏度失败工件未落盘');
+    // 未篡改的原真值必须通过（证明断言只对真值变动敏感，不是恒假）。
+    if (!approx(got, kv.rounds[1].roundGrid['2,1'] ?? 0, 1e-9)) throw new Error('原真值应与实际一致');
+    return { mutatedCell: '2,1', actual: got, mutated: want, original: kv.rounds[1].roundGrid['2,1'] };
+  });
+
+  await check('P5', '最小复现输入保存在代码库：按操作次序从同一场景逐轮复验，触发隔潮分流新行为', async () => {
+    const repro = JSON.parse(await readFile(path.join(ROOT, 'scenarios', 'repro', 'tide-dormancy.min-repro.json'), 'utf8'));
+    if (!Array.isArray(repro.operationOrder) || repro.operationOrder.length !== repro.demoScript.steps.length) throw new Error('最小复现缺少与脚本对齐的操作次序');
+    const run = runScript(repro, repro.demoScript);
+    const again = runScript(repro, repro.demoScript);
+    const snap = (r) => r.records.map((x) => [x.round, x.roundGrid, x.ledger.settled, x.ledger.emerged, x.ledger.dormant, x.ledger.inTransit, x.frozenTransit, x.deliveredTransit]);
+    if (JSON.stringify(snap(run)) !== JSON.stringify(snap(again))) throw new Error('同一起点两次运行不一致');
+    const hand = handModel.handRun(repro, repro.demoScript);
+    const grid = buildGrid(repro);
+    for (let i = 0; i < run.records.length; i++) {
+      const diff = handModel.handDiffStats(run.records[i], hand.records[i], grid, 1e-9);
+      if (!diff.equal) throw new Error(`最小复现 R${i + 1} 手算不一致于 ${JSON.stringify(diff.rows[0])}`);
+    }
+    const germB = run.records.at(-1).germinations.filter((g) => g.side === 'B').reduce((s, g) => s + g.count, 0);
+    if (!(germB > 0)) throw new Error('最小复现末轮应在 B 侧萌发投递批次');
+    return { rounds: repro.operationOrder.length, germinatedB: germB, reproducible: true };
+  });
+
   /* ---------- 汇总与报告 ---------- */
   const passed = results.filter((r) => r.ok).length;
   const failed = results.length - passed;
@@ -660,6 +866,8 @@ async function main() {
       L: '场景可编辑副本：工程内 editable 一份 + UI 另存 API',
       M: '生态关卡视图修改有效输入，归因面板 + 差值热力解释变化来源',
       N: '零依赖服务器托管视图/核心/场景与 API 冒烟',
+      O: '手算小网格独立验收：隔潮通道 + 休眠/流出两去向 + 失败种源保留',
+      P: '风向恰在落种前后翻转：枚举跨界概率、越界计数、落点统计格与真值灵敏度',
     },
     results,
   };

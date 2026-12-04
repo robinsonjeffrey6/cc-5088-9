@@ -1,0 +1,50 @@
+{
+  "id": "tide-dormancy-min-repro",
+  "title": "最小复现·隔潮通道与次年解眠",
+  "subtitle": "练习场景的最小复现输入：触发“隔潮开通 + 落种跨闭合前后”的休眠/在途/流出分流",
+  "version": 1,
+  "editable": false,
+  "seed": 5150,
+  "sourceProduction": 40,
+  "defaults": { "method": "individual", "angleDeg": 0, "radius": 0.9, "production": null },
+  "dormancy": { "minAgeSeasons": 1 },
+  "grid": {
+    "cols": 4,
+    "rows": 3,
+    "splitX": 2,
+    "layout": [
+      "....",
+      ".S..",
+      "...."
+    ],
+    "channels": [
+      { "id": "CH1", "row": 1, "open": true, "label": "隔潮开闭通道" }
+    ]
+  },
+  "seasons": [
+    { "name": "湿潮", "moisture": 0.8, "tempC": 15, "germination": { "moistureMin": 0.5, "tempMin": 6, "tempMax": 28 } },
+    { "name": "湿潮", "moisture": 0.8, "tempC": 15, "germination": { "moistureMin": 0.5, "tempMin": 6, "tempMax": 28 } },
+    { "name": "湿潮", "moisture": 0.8, "tempC": 15, "germination": { "moistureMin": 0.5, "tempMin": 6, "tempMax": 28 } },
+    { "name": "湿潮", "moisture": 0.8, "tempC": 15, "germination": { "moistureMin": 0.5, "tempMin": 6, "tempMax": 28 } }
+  ],
+  "operationOrder": [
+    { "round": 1, "tide": "open", "action": "在开放潮落种：CH1 开放；跨界种子进入在途，本地沉降进入休眠（age0, minAge1）" },
+    { "round": 2, "tide": "closed", "action": "在闭合潮落种：CH1 关闭；上一潮在途冻结，R1 休眠增龄后解眠；新跨界被分界拦截" },
+    { "round": 3, "tide": "open", "action": "再遇开放潮：冻结批次投递到 B 侧，R2 休眠增龄后解眠；投递批次进入休眠" },
+    { "round": 4, "tide": "closed", "action": "闭合潮：R3 投递到 B 侧的批次在此季增龄后在 B 侧真正萌发（区分去向的落点）" }
+  ],
+  "demoScript": {
+    "seed": 5150,
+    "steps": [
+      { "name": "R1 开放潮落种", "patch": { "method": "individual", "angleDeg": 0, "radius": 0.9, "channels": { "CH1": true } } },
+      { "name": "R2 闭合潮落种（冻结在途、R1 解眠）", "patch": { "method": "individual", "angleDeg": 0, "radius": 0.9, "channels": { "CH1": false } } },
+      { "name": "R3 开放潮投递+解眠", "patch": { "method": "individual", "angleDeg": 0, "radius": 0.9, "channels": { "CH1": true } } },
+      { "name": "R4 闭合潮：B 侧投递批次萌发", "patch": { "method": "individual", "angleDeg": 0, "radius": 0.9, "channels": { "CH1": false } } }
+    ]
+  },
+  "specRefs": [
+    "min-repro: 练习场景的最小复现输入（代码库内保存）",
+    "tide-channel: 隔一个潮周期才开通的通道",
+    "dormant-vs-outflow: 同一地块总量下，休眠与流出两种合法去向"
+  ]
+}
