@@ -1,0 +1,101 @@
+{
+  "id": "reversible-wind-field",
+  "title": "风向会反转的种子地",
+  "subtitle": "生态关卡视图 · 双侧跨界通道 · 逐季落种",
+  "version": 1,
+  "editable": false,
+  "description": "一小块双侧地块：A 侧有两格种源，中央分界上有两条可关闭的跨界通道。风向下一轮可反转 180°；跨界种子经通道进入在途批次，下一轮通道仍开放才投递到 B 侧土壤，可沉降、休眠或出苗。所有数量满足 播散总数=沉降+流失+在途。",
+  "seed": 20261204,
+  "sourceProduction": 120,
+  "defaults": {
+    "method": "individual",
+    "angleDeg": 0,
+    "radius": 1.2,
+    "production": null
+  },
+  "dormancy": { "minAgeSeasons": 0 },
+  "grid": {
+    "cols": 6,
+    "rows": 4,
+    "splitX": 3,
+    "layout": [
+      "......",
+      ".S....",
+      ".S....",
+      "..#.~."
+    ],
+    "channels": [
+      { "id": "CH1", "row": 1, "open": true, "label": "一号跨界通道" },
+      { "id": "CH2", "row": 2, "open": true, "label": "二号跨界通道" }
+    ],
+    "habitatOverrides": {
+      "4,3": { "moistureFactor": 0.35, "label": "低洼水蚀边" },
+      "2,3": { "tempOffset": -2, "label": "岩影冷点" }
+    }
+  },
+  "seasons": [
+    {
+      "name": "第1季·春汛",
+      "moisture": 0.78,
+      "tempC": 16,
+      "germination": { "moistureMin": 0.45, "tempMin": 6, "tempMax": 28 },
+      "note": "湿度与温度均满足发芽条件，当季落种可直接出苗。"
+    },
+    {
+      "name": "第2季·伏旱",
+      "moisture": 0.18,
+      "tempC": 33,
+      "germination": { "moistureMin": 0.45, "tempMin": 6, "tempMax": 28 },
+      "note": "干旱高温，新沉降种子进入休眠池等待。"
+    },
+    {
+      "name": "第3季·秋雨",
+      "moisture": 0.62,
+      "tempC": 15,
+      "germination": { "moistureMin": 0.45, "tempMin": 6, "tempMax": 28 },
+      "note": "秋雨恢复墒情，前两季休眠队列集中解除休眠。"
+    },
+    {
+      "name": "第4季·秋末",
+      "moisture": 0.55,
+      "tempC": 9,
+      "germination": { "moistureMin": 0.45, "tempMin": 6, "tempMax": 28 },
+      "note": "条件仍达标；本季演示关闭通道后批次滞留途中。"
+    },
+    {
+      "name": "第5季·寒冬",
+      "moisture": 0.28,
+      "tempC": 1,
+      "germination": { "moistureMin": 0.45, "tempMin": 6, "tempMax": 28 },
+      "note": "低温低湿，重开通道投递的种子继续休眠。"
+    },
+    {
+      "name": "第6季·开春",
+      "moisture": 0.82,
+      "tempC": 12,
+      "germination": { "moistureMin": 0.45, "tempMin": 6, "tempMax": 28 },
+      "note": "开春条件最佳，越冬休眠队列大量出苗。"
+    }
+  ],
+  "demoScript": {
+    "seed": 20261204,
+    "steps": [
+      { "name": "R1 东风·春汛（种子经 CH1/CH2 入途中）", "patch": { "angleDeg": 0, "radius": 1.2, "method": "individual", "channels": { "CH1": true, "CH2": true } } },
+      { "name": "R2 东风·伏旱（R1 在途投递 B 侧，旱季休眠）", "patch": { "angleDeg": 0 } },
+      { "name": "R3 风向反转 180°·秋雨（西向分布，休眠集中出苗）", "patch": { "angleDeg": 180 } },
+      { "name": "R4 西风·关闭两条跨界通道（一批种子滞留途中）", "patch": { "angleDeg": 180, "channels": { "CH1": false, "CH2": false } } },
+      { "name": "R5 恢复东风·重开通道·寒冬（滞留批次投递，继续休眠）", "patch": { "angleDeg": 0, "channels": { "CH1": true, "CH2": true } } },
+      { "name": "R6 转南向·开春（越冬与在途队列集中出苗）", "patch": { "angleDeg": 90 } }
+    ]
+  },
+  "specRefs": [
+    "two-methods: individual-sampling vs conservative-allocation",
+    "edge-probability: 按边缘格概率验证未凭空丢种",
+    "channel-close: 关闭跨界通道留一批种子在途中，两侧分别统计出苗与休眠",
+    "wind-reversal: 调整风向并推进一轮落种，读落点统计格",
+    "dormancy-pool: 年龄与发芽条件分开存储",
+    "no-bounce: 风从不透水边界吹回（见 impermeable-boundary 场景与边界测试）",
+    "radius-zero-edge: 半径压到零后打开边缘格，核算沉降/休眠/越界损失",
+    "invariant: 播散总数 = 沉降 + 流失 + 在途"
+  ]
+}

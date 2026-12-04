@@ -1,0 +1,36 @@
+{
+  "id": "impermeable-boundary-no-bounce",
+  "title": "不透水边界·风不回吹",
+  "subtitle": "验收场景：风指向水界时种子只结算为沉降或流失，不存在反射回吹",
+  "version": 1,
+  "editable": true,
+  "description": "7×3 地块，种源 (3,1) 南侧整行为水面（不透水边界），北缘为土壤边格。风向压向南侧水界：落到水面的种子记 impermeable 流失，越过外缘记 out-of-bounds；引擎没有任何反射/回吹分支。反转风向到北侧可对照分布整体翻转。",
+  "seed": 9102,
+  "sourceProduction": 120,
+  "defaults": { "method": "individual", "angleDeg": 90, "radius": 0.9, "production": null },
+  "dormancy": { "minAgeSeasons": 0 },
+  "grid": {
+    "cols": 7,
+    "rows": 3,
+    "splitX": null,
+    "layout": [
+      ".......",
+      "...S...",
+      "~~~~~~~"
+    ],
+    "channels": []
+  },
+  "seasons": [
+    { "name": "第1季·春", "moisture": 0.7, "tempC": 15, "germination": { "moistureMin": 0.4, "tempMin": 5, "tempMax": 28 } }
+  ],
+  "demoScript": {
+    "seed": 9102,
+    "steps": [
+      { "name": "R1 风向正南直指水界", "patch": { "angleDeg": 90, "radius": 0.9 } },
+      { "name": "R2 风向反转正北（对照）", "patch": { "angleDeg": 270, "radius": 0.9 } }
+    ]
+  },
+  "specRefs": [
+    "no-bounce: 风从不透水边界吹回——路由无反射分支，拦截即流失"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "radius-zero-edge-cells",
+  "title": "半径归零·打开边缘格核算",
+  "subtitle": "验收场景：零半径 delta 基线，开放封闭边缘格后三分核算",
+  "version": 1,
+  "editable": true,
+  "description": "5×3 地块，中心种源 (2,1)，外圈全部是初始封闭的边缘格 E。R1 把播散半径压到 0：种子全部留在源格，旱季全部休眠，越界损失为 0。R2 打开边缘格并恢复半径 1.6、风向 45°：分别核算沉降（含出苗/休眠）与越界损失。R3 转湿季，休眠队列解除休眠。",
+  "seed": 3301,
+  "sourceProduction": 100,
+  "defaults": { "method": "allocation", "angleDeg": 0, "radius": 0, "production": null },
+  "dormancy": { "minAgeSeasons": 0 },
+  "grid": {
+    "cols": 5,
+    "rows": 3,
+    "splitX": null,
+    "edgeCellsOpen": false,
+    "layout": [
+      "EEEEE",
+      "E.S.E",
+      "EEEEE"
+    ],
+    "channels": []
+  },
+  "seasons": [
+    { "name": "第1季·干季（零半径基线）", "moisture": 0.2, "tempC": 24, "germination": { "moistureMin": 0.45, "tempMin": 6, "tempMax": 28 } },
+    { "name": "第2季·多风干季（开放边缘格）", "moisture": 0.25, "tempC": 26, "germination": { "moistureMin": 0.45, "tempMin": 6, "tempMax": 28 } },
+    { "name": "第3季·春雨（解除休眠）", "moisture": 0.75, "tempC": 15, "germination": { "moistureMin": 0.45, "tempMin": 6, "tempMax": 28 } }
+  ],
+  "demoScript": {
+    "seed": 3301,
+    "steps": [
+      { "name": "R1 半径=0：全部留在源格，干季休眠", "patch": { "method": "allocation", "radius": 0, "angleDeg": 0, "edgeCellsOpen": false } },
+      { "name": "R2 打开边缘格，半径=1.6，风向 45°", "patch": { "method": "allocation", "radius": 1.6, "angleDeg": 45, "edgeCellsOpen": true } },
+      { "name": "R3 春雨：休眠队列出苗", "patch": { "method": "allocation", "radius": 1.6, "edgeCellsOpen": true } }
+    ]
+  },
+  "specRefs": [
+    "radius-zero: 播散半径压到零，核退化为源格单点",
+    "open-edge-cells: 再打开边缘格",
+    "three-way-account: 分别核算沉降、休眠和越界损失"
+  ]
+}

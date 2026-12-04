@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>种源扩散 · 生态关卡视图</title>
+  <link rel="stylesheet" href="/web/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="15" fill="#1f3d2b"/>
+        <path d="M16 25c0-7 0-10 0-14" stroke="#9bd17a" stroke-width="2" stroke-linecap="round"/>
+        <path d="M16 15c-4 0-7-2.5-7-7 4.5 0 7 2.5 7 7z" fill="#7fb069"/>
+        <path d="M16 12c4 0 7-2.5 7-7-4.5 0-7 2.5-7 7z" fill="#a7d98c"/>
+        <circle cx="24" cy="22" r="2.4" fill="#e8c46a"/>
+      </svg>
+      <div class="brand-text">
+        <h1>种源扩散 · 生态关卡视图</h1>
+        <span>风向反转种子地 / 个体采样 · 守恒分摊 / 休眠池与跨界通道</span>
+      </div>
+    </div>
+    <div class="top-controls">
+      <label class="scenario-picker">
+        <span>关卡场景</span>
+        <select id="scenarioSelect" aria-label="选择场景"></select>
+      </label>
+      <button id="saveCopyBtn" class="btn ghost" title="把当前场景连同当前输入另存为可编辑副本">另存可编辑副本</button>
+      <label class="seed-picker">
+        <span>随机种子</span>
+        <input id="seedInput" type="number" step="1" />
+      </label>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel left-panel" aria-label="输入控制">
+      <section class="card">
+        <h2>① 播散办法</h2>
+        <div class="segmented" id="methodSeg" role="group" aria-label="播散办法">
+          <button type="button" data-method="individual">按个体采样播散</button>
+          <button type="button" data-method="allocation">对地块守恒分摊</button>
+        </div>
+        <p class="hint" id="methodHint"></p>
+      </section>
+
+      <section class="card">
+        <h2>② 风向与播散半径</h2>
+        <div class="wind-row">
+          <svg id="windDial" width="92" height="92" viewBox="0 0 92 92" aria-label="风向罗盘">
+            <circle cx="46" cy="46" r="40" class="dial-ring"/>
+            <text x="46" y="12" text-anchor="middle" class="dial-label">北</text>
+            <text x="82" y="50" text-anchor="middle" class="dial-label">东</text>
+            <text x="46" y="88" text-anchor="middle" class="dial-label">南</text>
+            <text x="10" y="50" text-anchor="middle" class="dial-label">西</text>
+            <g id="dialArrow" transform="rotate(0 46 46)">
+              <line x1="46" y1="46" x2="46" y2="18" class="dial-arrow-line"/>
+              <polygon points="46,12 41,22 51,22" class="dial-arrow-head"/>
+            </g>
+            <circle cx="46" cy="46" r="3.2" class="dial-hub"/>
+          </svg>
+          <div class="wind-readout">
+            <div class="angle-line"><strong id="angleValue">0°</strong><span id="dirValue">向东</span></div>
+            <input id="angleRange" type="range" min="0" max="359" step="1" value="0" aria-label="风向角度"/>
+            <div class="preset-row">
+              <button type="button" data-angle="0" class="btn tiny">东</button>
+              <button type="button" data-angle="90" class="btn tiny">南</button>
+              <button type="button" data-angle="180" class="btn tiny">西</button>
+              <button type="button" data-angle="270" class="btn tiny">北</button>
+            </div>
+            <button id="reverseBtn" class="btn primary block">反转风向 180°</button>
+          </div>
+        </div>
+        <label class="field">
+          <span>播散半径 R（格）<em id="radiusValue">1.2</em></span>
+          <input id="radiusRange" type="range" min="0" max="4" step="0.1" value="1.2" />
+        </label>
+        <div class="inline-actions">
+          <button id="zeroRadiusBtn" class="btn tiny">半径压到零</button>
+          <button id="resetRadiusBtn" class="btn tiny">恢复默认半径</button>
+        </div>
+        <label class="field">
+          <span>每源产量（粒/轮，留空用场景值）</span>
+          <input id="productionInput" type="number" min="0" step="1" placeholder="场景默认" />
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>③ 跨界通道与边缘格</h2>
+        <div id="channelControls" class="channel-controls"></div>
+        <label class="switch-row">
+          <input id="edgeOpenChk" type="checkbox" />
+          <span>开放初始封闭的边缘格（半径归零场景）</span>
+        </label>
+      </section>
+
+      <section class="card action-card">
+        <button id="stepBtn" class="btn primary big block">推进一轮落种（进入下一季）</button>
+        <div class="action-row">
+          <button id="playBtn" class="btn">▶ 播放场景脚本</button>
+          <button id="resetBtn" class="btn ghost">重置本关</button>
+        </div>
+        <div id="seasonReadout" class="season-readout">当前：第 0 轮 · 未开始</div>
+        <p class="hint">调整任意输入后推进一轮，再到中间视图读落点统计格；右侧“变化归因”解释改动来源。</p>
+      </section>
+    </aside>
+
+    <section class="stage" aria-label="生态关卡视图">
+      <div class="stage-toolbar">
+        <div class="layer-toggles">
+          <label><input type="checkbox" id="layerHeat" checked /> 落点统计热力</label>
+          <label><input type="checkbox" id="layerDormant" checked /> 休眠/出苗标记</label>
+          <label><input type="checkbox" id="layerLabels" /> 坐标标签</label>
+          <label><input type="checkbox" id="layerDelta" /> 与上轮差值</label>
+        </div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div class="canvas-wrap">
+        <svg id="gridSvg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="地块网格与落点统计"></svg>
+      </div>
+      <div class="stage-foot">
+        <div id="viewBadge" class="view-badge">最新一轮</div>
+        <div id="stageHint" class="stage-hint">点击任意地块，在右侧“地块详情”查看落点统计与当季起效的栖地条件。</div>
+        <button id="backLatestBtn" class="btn tiny hidden">回到最新一轮</button>
+      </div>
+    </section>
+
+    <aside class="panel right-panel" aria-label="统计与核验">
+      <nav class="tabs" id="tabs">
+        <button type="button" data-tab="ledger" class="active">守恒台账</button>
+        <button type="button" data-tab="sides">两侧统计</button>
+        <button type="button" data-tab="cell">地块详情</button>
+        <button type="button" data-tab="attrib">变化归因</button>
+        <button type="button" data-tab="verify">概率校验</button>
+      </nav>
+      <div class="tab-body">
+        <section data-tab="ledger" class="tab-pane active"><div id="ledgerPanel"></div></section>
+        <section data-tab="sides" class="tab-pane"><div id="sidesPanel"></div></section>
+        <section data-tab="cell" class="tab-pane"><div id="cellPanel"></div></section>
+        <section data-tab="attrib" class="tab-pane"><div id="attribPanel"></div></section>
+        <section data-tab="verify" class="tab-pane">
+          <div class="verify-actions">
+            <button id="runEdgeVerifyBtn" class="btn primary">运行边缘格概率校验（4 万抽样）</button>
+            <span class="hint">对照核权重预测与随机抽样频率，验证未凭空丢种。</span>
+          </div>
+          <div id="verifyPanel"></div>
+        </section>
+      </div>
+    </aside>
+  </main>
+
+  <div id="copyModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3>另存为可编辑副本</h3>
+      <label class="field"><span>副本标题</span><input id="copyTitleInput" type="text" /></label>
+      <p class="hint">将把当前场景 JSON 与面板上的有效输入（办法/风向/半径/产量/通道）保存到工程 <code>scenarios/editable/</code>，并出现在场景下拉中。</p>
+      <div class="modal-actions">
+        <button id="copyCancelBtn" class="btn ghost">取消</button>
+        <button id="copyConfirmBtn" class="btn primary">保存副本</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="/web/app.js"></script>
+</body>
+</html>

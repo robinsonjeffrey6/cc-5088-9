@@ -23,3 +23,9 @@ __pycache__/
 *.log
 .env
 .env.*
+
+# 本工程自测产物：失败复核工件、验收报告、浏览器冒烟截图
+test-results/
+
+# UI/API 运行时另存的时间戳副本（工程内基线副本 *.editable.json 仍入库）
+scenarios/editable/*.copy.json

@@ -1,0 +1,60 @@
+{
+  "id": "reversible-wind-field-editable",
+  "title": "风向会反转的种子地（可编辑副本）",
+  "subtitle": "由正式场景另存的可编辑副本 · 可在生态关卡视图直接改输入",
+  "version": 1,
+  "editable": true,
+  "copyOf": "reversible-wind-field",
+  "description": "这是 reversible-wind-field 的可编辑副本，已把默认风向改为向南 90°、默认半径改为 1.5。操作者可在生态关卡视图修改任意有效输入（风向、半径、播散办法、通道、产量），推进一轮后用落点统计格与归因面板解释变化来源；也可以继续另存新副本到 scenarios/editable/。",
+  "seed": 20261204,
+  "sourceProduction": 120,
+  "defaults": {
+    "method": "individual",
+    "angleDeg": 90,
+    "radius": 1.5,
+    "production": null
+  },
+  "dormancy": { "minAgeSeasons": 0 },
+  "grid": {
+    "cols": 6,
+    "rows": 4,
+    "splitX": 3,
+    "layout": [
+      "......",
+      ".S....",
+      ".S....",
+      "..#.~."
+    ],
+    "channels": [
+      { "id": "CH1", "row": 1, "open": true, "label": "一号跨界通道" },
+      { "id": "CH2", "row": 2, "open": true, "label": "二号跨界通道" }
+    ],
+    "habitatOverrides": {
+      "4,3": { "moistureFactor": 0.35, "label": "低洼水蚀边" },
+      "2,3": { "tempOffset": -2, "label": "岩影冷点" }
+    }
+  },
+  "seasons": [
+    { "name": "第1季·春汛", "moisture": 0.78, "tempC": 16, "germination": { "moistureMin": 0.45, "tempMin": 6, "tempMax": 28 }, "note": "湿度与温度均满足发芽条件。" },
+    { "name": "第2季·伏旱", "moisture": 0.18, "tempC": 33, "germination": { "moistureMin": 0.45, "tempMin": 6, "tempMax": 28 }, "note": "干旱高温，新沉降种子进入休眠池。" },
+    { "name": "第3季·秋雨", "moisture": 0.62, "tempC": 15, "germination": { "moistureMin": 0.45, "tempMin": 6, "tempMax": 28 }, "note": "秋雨恢复墒情，休眠队列集中解除休眠。" },
+    { "name": "第4季·秋末", "moisture": 0.55, "tempC": 9, "germination": { "moistureMin": 0.45, "tempMin": 6, "tempMax": 28 }, "note": "演示关闭通道后批次滞留途中。" },
+    { "name": "第5季·寒冬", "moisture": 0.28, "tempC": 1, "germination": { "moistureMin": 0.45, "tempMin": 6, "tempMax": 28 }, "note": "低温低湿，投递种子继续休眠。" },
+    { "name": "第6季·开春", "moisture": 0.82, "tempC": 12, "germination": { "moistureMin": 0.45, "tempMin": 6, "tempMax": 28 }, "note": "开春条件最佳，越冬休眠队列大量出苗。" }
+  ],
+  "demoScript": {
+    "seed": 20261204,
+    "steps": [
+      { "name": "R1 南向·春汛（副本默认输入）", "patch": { "angleDeg": 90, "radius": 1.5, "method": "individual", "channels": { "CH1": true, "CH2": true } } },
+      { "name": "R2 维持南向·伏旱", "patch": { "angleDeg": 90 } },
+      { "name": "R3 反转北向·秋雨", "patch": { "angleDeg": 270 } },
+      { "name": "R4 北向·关闭通道", "patch": { "angleDeg": 270, "channels": { "CH1": false, "CH2": false } } },
+      { "name": "R5 恢复南向·重开通道·寒冬", "patch": { "angleDeg": 90, "channels": { "CH1": true, "CH2": true } } },
+      { "name": "R6 转东向·开春", "patch": { "angleDeg": 0 } }
+    ]
+  },
+  "specRefs": [
+    "editable-copy: 本文件是 reversible-wind-field 的可编辑副本",
+    "edit-input-explain: 在生态关卡视图修改一个有效输入，用落点统计格解释变化来源"
+  ]
+}

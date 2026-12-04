@@ -1,0 +1,44 @@
+{
+  "id": "channel-transit-two-sides",
+  "title": "跨界通道关闭·两侧在途核算",
+  "subtitle": "验收场景：关闭通道时保留途中批次，A/B 两侧分别读出苗与休眠",
+  "version": 1,
+  "editable": true,
+  "description": "6×3 双侧地块，中央分界 x=3 上只有 CH1 一条通道，A 侧 (1,1) 为种源。R1 东风使跨界种子进入在途；R2 关闭通道，R1 批次冻结在途中，新的跨界尝试按不透水分界记为流失且不回吹；R3 重开通道，批次投递 B 侧并在秋雨季节出苗/休眠。",
+  "seed": 7701,
+  "sourceProduction": 60,
+  "defaults": { "method": "individual", "angleDeg": 0, "radius": 1.1, "production": null },
+  "dormancy": { "minAgeSeasons": 0 },
+  "grid": {
+    "cols": 6,
+    "rows": 3,
+    "splitX": 3,
+    "layout": [
+      "......",
+      ".S....",
+      "......"
+    ],
+    "channels": [
+      { "id": "CH1", "row": 1, "open": true, "label": "唯一跨界通道" }
+    ]
+  },
+  "seasons": [
+    { "name": "第1季·春湿", "moisture": 0.7, "tempC": 17, "germination": { "moistureMin": 0.4, "tempMin": 5, "tempMax": 27 } },
+    { "name": "第2季·伏旱", "moisture": 0.15, "tempC": 32, "germination": { "moistureMin": 0.4, "tempMin": 5, "tempMax": 27 } },
+    { "name": "第3季·秋雨", "moisture": 0.66, "tempC": 16, "germination": { "moistureMin": 0.4, "tempMin": 5, "tempMax": 27 } },
+    { "name": "第4季·开春", "moisture": 0.8, "tempC": 13, "germination": { "moistureMin": 0.4, "tempMin": 5, "tempMax": 27 } }
+  ],
+  "demoScript": {
+    "seed": 7701,
+    "steps": [
+      { "name": "R1 东风开放通道：跨界种子进入途中", "patch": { "angleDeg": 0, "channels": { "CH1": true } } },
+      { "name": "R2 关闭 CH1：R1 批次滞留，新跨界被分界拦截", "patch": { "angleDeg": 0, "channels": { "CH1": false } } },
+      { "name": "R3 重开 CH1 逢秋雨：在途批次投递 B 侧", "patch": { "angleDeg": 0, "channels": { "CH1": true } } },
+      { "name": "R4 开春：两侧休眠队列出苗", "patch": { "angleDeg": 0 } }
+    ]
+  },
+  "specRefs": [
+    "channel-close: 关闭跨界通道时留一批种子在途中",
+    "two-side-accounting: 分别统计两侧出苗数与尚未解除休眠数量"
+  ]
+}
